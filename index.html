@@ -3217,7 +3217,6 @@ function showPlaceholderSection(kind){
     const rows=SUPERLATIVES_BY_STUDENT.map(s=>`<article class="fact super-item" data-search="${esc((s.name+' '+s.items.join(' ')).toLowerCase())}"><h3>${esc(s.name)}</h3><ul>${s.items.map(item=>`<li>${esc(item)}</li>`).join('')}</ul></article>`).join('');
     detail.innerHTML=`<h2 style="margin:0 0 6px">Superlatives ✧</h2>
       <div class="fact" style="margin:0 0 14px">
-        <small>🏆 Top 3 · Most superlatives</small>
         <ol style="margin:10px 0 0;padding-left:24px">
           ${TOP_THREE_SUPERLATIVES.map((student,i)=>`<li style="padding:5px 0"><strong>${esc(student.name)}</strong><span style="float:right;font-weight:700">${student.count} ${student.count===1?'superlative':'superlatives'}</span></li>`).join('')}
         </ol>
