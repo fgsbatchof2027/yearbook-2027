@@ -1,0 +1,3680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CLASS OF 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#f4ecd8; --dim:#e3c4b8; --night:#5c1426; --paper:#f6e7c1; --paper-ink:#4a3320; --wax:#b8432f; --gold:#d9b873;
+  --serif:'Fraunces',Georgia,serif; --hand:'Caveat','Segoe Script',cursive;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--night);color:var(--ink);font-family:var(--serif);min-height:100vh}
+#bg{position:fixed;inset:0;z-index:-1;width:100%;height:100%;display:block}
+header{text-align:center;margin:44px auto 0;max-width:620px;padding:26px 22px;background:rgba(48,8,20,.84);backdrop-filter:blur(8px);border-radius:28px;width:calc(100% - 32px)}
+h1{font-weight:400;font-style:italic;font-size:clamp(2.2rem,6vw,4rem);margin:0;text-shadow:0 0 30px rgba(245,192,74,.45)}
+header p{color:var(--dim);margin:10px 0 22px;font-size:1.05rem}
+#q{width:min(360px,90%);padding:12px 18px;border-radius:99px;border:1px solid rgba(255,255,255,.25);background:rgba(10,16,48,.55);color:var(--ink);font:inherit;backdrop-filter:blur(6px)}
+#q::placeholder{color:var(--dim)}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:34px 18px;max-width:1200px;margin:0 auto;padding:30px 22px 80px}
+.cell{background:none;border:0;color:inherit;font:inherit;cursor:pointer;text-align:center;padding:0}
+.cell svg{width:100%;max-width:140px;display:block;margin:0 auto;filter:drop-shadow(0 0 14px rgba(245,192,74,.35));transition:transform .35s,filter .35s}
+.cell:hover svg,.cell:focus-visible svg{transform:translateY(-6px) rotate(-4deg) scale(1.05);filter:drop-shadow(0 0 26px rgba(245,192,74,.8))}
+.cell:focus-visible{outline:2px solid var(--gold);outline-offset:6px;border-radius:12px}
+.cell span{display:inline-block;margin-top:8px;padding:3px 12px;border-radius:99px;background:rgba(48,8,20,.82);font-size:.95rem}
+#none{text-align:center;color:var(--dim);display:none;padding:40px}
+
+/* modal */
+#ov{position:fixed;inset:0;background:rgba(30,4,12,.8);backdrop-filter:blur(6px);display:none;overflow-y:auto;z-index:10;padding:calc(24px + env(safe-area-inset-top,0px)) 16px calc(24px + env(safe-area-inset-bottom,0px))}
+#ov.on{display:block}
+.card{max-width:760px;margin:0 auto;background:linear-gradient(160deg,#4a0f20,#2a0812);border:1px solid rgba(255,255,255,.18);border-radius:26px;padding:28px;position:relative;box-shadow:0 20px 80px rgba(0,0,0,.6)}
+#x{position:absolute;top:14px;right:16px;background:none;border:0;color:var(--ink);font-size:1.8rem;cursor:pointer;line-height:1}
+.top{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.top svg{width:120px;flex:none;filter:drop-shadow(0 0 22px rgba(217,184,115,.6))}
+.top h2{margin:0;font-weight:600;font-size:clamp(1.6rem,5vw,2.4rem)}
+.sups{margin-top:22px;padding:14px 18px;border-radius:16px;background:rgba(255,255,255,.06)}
+.sups small{color:var(--dim);font-size:.85rem}
+.sups ul{list-style:none;margin:8px 0 0;padding:0;columns:2 200px;column-gap:24px}
+.sups li{break-inside:avoid;position:relative;padding:3px 0 3px 22px;line-height:1.35}
+.sups .cn{font-weight:400;color:var(--gold);font-size:.85rem;margin-left:4px}
+.sups li::before{content:"★";position:absolute;left:0;color:var(--gold)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips b{font-weight:400;font-size:.85rem;padding:5px 12px;border-radius:99px;background:rgba(217,184,115,.16);border:1px solid rgba(217,184,115,.5);color:var(--gold)}
+.mid{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;margin:24px 0}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fact{padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.06)}
+.fact small{display:block;color:var(--dim);font-size:.85rem;margin-bottom:4px}
+.fact div{font-size:1.15rem}
+.sleep .moons{letter-spacing:3px;color:var(--gold);font-size:1.1rem}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.row:has(.env:only-child){grid-template-columns:minmax(0,300px);justify-content:center}
+@media(max-width:560px){.mid,.row{grid-template-columns:1fr}.vinyl{width:160px;height:160px}}
+
+/* vinyl */
+.song{display:flex;flex-direction:column;align-items:center;gap:8px}
+.vinyl{width:190px;height:190px;border-radius:50%;border:0;padding:0;cursor:pointer;position:relative;
+  background:repeating-radial-gradient(circle,#111 0 2px,#1d1d22 2px 4px);
+  box-shadow:0 8px 30px rgba(0,0,0,.6),inset 0 0 0 3px #000;animation:spin 3.2s linear infinite}
+.vinyl::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 20deg,transparent 0 20%,rgba(255,255,255,.14) 25%,transparent 32% 70%,rgba(255,255,255,.12) 76%,transparent 82%)}
+.vinyl i{position:absolute;inset:34%;border-radius:50%;background:var(--gold);display:grid;place-items:center;color:#4a2b00;font:700 .75rem var(--serif)}
+.vinyl i::after{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:var(--night)}
+.vinyl.p{animation-play-state:paused}
+@keyframes spin{to{transform:rotate(360deg)}}
+.song a{color:var(--gold)}.song strong{max-width:230px;overflow-wrap:anywhere;font-weight:600;text-align:center}.song em{color:var(--dim);font-size:.9rem}
+
+/* envelope */
+.env{text-align:center}
+.env button{all:unset;cursor:pointer;display:block;width:100%;perspective:700px}
+.env button:focus-visible .body{outline:2px solid var(--gold)}
+.env .shell{position:relative;height:130px;max-width:300px;margin:0 auto}
+.body{position:absolute;inset:0;background:#e8cf96;border-radius:6px;box-shadow:0 6px 20px rgba(0,0,0,.4);
+  background:linear-gradient(135deg,transparent 49.5%,rgba(120,80,30,.25) 50%,transparent 50.5%) 0 0/50% 100% no-repeat,
+  linear-gradient(225deg,transparent 49.5%,rgba(120,80,30,.25) 50%,transparent 50.5%) 100% 0/50% 100% no-repeat,#e8cf96}
+.flap{position:absolute;left:0;right:0;top:0;height:68px;background:#d9b873;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .6s ease;backface-visibility:visible}
+.seal{position:absolute;left:50%;top:50px;width:30px;height:30px;margin-left:-15px;border-radius:50%;background:var(--wax);color:#fff;display:grid;place-items:center;font-size:.8rem;z-index:2;transition:opacity .3s}
+.tag{position:absolute;bottom:12px;width:100%;text-align:center;font:700 1.25rem var(--hand);color:var(--paper-ink)}
+.env.open .flap{transform:rotateX(180deg)}.env.open .seal{opacity:0}
+.letter{max-height:0;overflow:hidden;opacity:0;transition:max-height .7s ease,opacity .5s .15s,margin .5s}
+.env.open .letter{max-height:600px;opacity:1;margin-top:14px}
+.letter p{margin:0;background:var(--paper);color:var(--paper-ink);padding:18px 20px;border-radius:4px;font:500 1.3rem/1.4 var(--hand);text-align:left;box-shadow:0 4px 16px rgba(0,0,0,.35);transform:rotate(-1deg)}
+#lt{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:calc(20px + env(safe-area-inset-top,0px)) 16px calc(20px + env(safe-area-inset-bottom,0px));background:rgba(20,2,8,.6)}
+#lt.on{display:flex}
+.sheet{position:relative;width:min(540px,100%);max-height:min(78vh,680px);display:flex;flex-direction:column;background:var(--paper);color:var(--paper-ink);border-radius:6px;box-shadow:0 20px 60px rgba(0,0,0,.6);padding:22px 8px 12px 26px}
+.sheet h3{margin:0 40px 10px 0;font:700 1.7rem var(--hand);color:var(--wax)}
+#lb{overflow-y:auto;overscroll-behavior:contain;padding-right:18px;font:500 1.4rem/1.45 var(--hand);white-space:pre-wrap;overflow-wrap:anywhere}
+#lc{position:absolute;top:8px;right:12px;background:none;border:0;font-size:1.9rem;line-height:1;color:var(--paper-ink);cursor:pointer}
+@media(prefers-reduced-motion:reduce){.vinyl{animation:none}.flap,.letter{transition:none}}
+.cell{position:relative}
+.cell svg{animation:tw var(--t,3s) ease-in-out var(--d,0s) infinite}
+@keyframes tw{0%,100%{opacity:.8}50%{opacity:1}}
+.tip{position:absolute;left:50%;bottom:calc(100% - 6px);transform:translate(-50%,4px);white-space:nowrap;max-width:230px;overflow:hidden;text-overflow:ellipsis;padding:4px 12px;border-radius:99px;background:rgba(48,8,20,.92);color:var(--gold);font-size:.8rem;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:3}
+.cell:hover .tip,.cell:focus-visible .tip{opacity:1;transform:translate(-50%,0)}
+.tools{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.tools button,#navs button,#az button{font:inherit;color:var(--ink);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:99px;padding:6px 14px;cursor:pointer}
+.tools button:hover,#navs button:hover,#az button:hover{background:rgba(245,192,74,.22)}
+#az{position:sticky;top:calc(8px + env(safe-area-inset-top,0px));z-index:5;margin:14px auto 0;max-width:min(980px,calc(100% - 24px));display:flex;flex-wrap:wrap;justify-content:center;gap:2px;padding:6px 10px;background:rgba(48,8,20,.84);backdrop-filter:blur(8px);border-radius:20px}
+#az button{border:0;background:none;padding:4px 8px;font-size:.9rem}
+.card{padding-top:58px}
+#navs{position:absolute;top:14px;left:16px;display:flex;gap:8px}
+#navs button{font-size:1.2rem;line-height:1;padding:4px 14px}
+#ov.stats #navs{display:none}
+.fact ol{margin:6px 0 0;padding-left:22px}.fact li{padding:2px 0}.fact li b{float:right;color:var(--gold);font-weight:400}
+@media(prefers-reduced-motion:reduce){.cell svg{animation:none}}
+#sm{max-width:420px;width:calc(100% - 32px);margin:0 auto 90px;text-align:center;padding:22px 20px 26px;background:rgba(48,8,20,.86);backdrop-filter:blur(8px);border-radius:26px}
+#sm{max-width:900px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;text-align:center}
+.mention{min-width:0;padding:22px 20px 26px;background:rgba(48,8,20,.86);backdrop-filter:blur(8px);border-radius:26px}
+.mention small{color:var(--gold);letter-spacing:.08em}.mention svg{width:96px;display:block;margin:6px auto 0;filter:drop-shadow(0 0 18px rgba(217,184,115,.6))}
+.mention h3{margin:0;font-weight:600;font-size:1.4rem}.mention p{margin:6px 0;font-size:1.05rem}.mention em{color:var(--dim);font-size:.9rem}
+@media(max-width:560px){#sm{grid-template-columns:1fr}}
+#sm h3{margin:0;font-weight:600;font-size:1.4rem}#sm p{margin:6px 0;font-size:1.05rem}#sm em{color:var(--dim);font-size:.9rem}
+.orbit{margin-top:26px;padding-top:18px;border-top:1px solid rgba(255,255,255,.15)}
+.orbit small{color:var(--dim);font-size:.85rem}
+.orb{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:10px}
+.orb button{all:unset;cursor:pointer;text-align:center;padding:10px 8px;border-radius:16px;background:rgba(255,255,255,.06);transition:background .2s,transform .2s}
+.orb button:hover,.orb button:focus-visible{background:rgba(245,192,74,.18);transform:translateY(-3px)}
+.orb svg{width:64px;display:block;margin:0 auto 4px;filter:drop-shadow(0 0 12px rgba(217,184,115,.5))}
+.orb b{display:block;font-weight:600;font-size:.95rem}.orb span{display:block;color:var(--dim);font-size:.8rem;margin-top:2px}
+
+.super-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;text-align:left}
+.super-item h3,.stat-category h3{margin:0 0 8px;color:var(--gold);font-size:1.08rem;font-weight:600}
+.super-item ul{margin:0;padding-left:20px}.super-item li{padding:2px 0;line-height:1.35}
+.senior-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;text-align:left}
+.stat-category ol{list-style:none;margin:0;padding:0}.stat-category li{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:8px;align-items:center;padding:7px 0;border-top:1px solid rgba(255,255,255,.1)}
+.stat-category li strong{font-weight:500}.stat-category li b{font-size:.85rem;color:var(--gold);font-weight:400;white-space:nowrap}.rank{color:var(--dim);font-size:.82rem;white-space:nowrap}
+@media(max-width:420px){.stat-category li{grid-template-columns:42px minmax(0,1fr)}.stat-category li b{grid-column:2}}
+
+
+/* last messages · starry archive chat */
+.last-chat{display:grid;grid-template-columns:minmax(190px,260px) minmax(0,1fr);gap:14px;min-height:480px;margin-top:16px}
+.lm-contacts,.lm-conversation{min-width:0;border:1px solid rgba(217,184,115,.28);border-radius:18px;background:rgba(28,5,14,.48);overflow:hidden}
+.lm-side-head{padding:14px 14px 10px;border-bottom:1px solid rgba(217,184,115,.18);background:rgba(217,184,115,.07)}
+.lm-side-head small{display:block;color:var(--gold);letter-spacing:.08em;text-transform:uppercase;font-size:.72rem;margin-bottom:8px}
+.lm-search{width:100%;padding:9px 12px;border-radius:99px;border:1px solid rgba(217,184,115,.3);background:rgba(10,4,12,.45);color:var(--ink);font:inherit;min-width:0}
+.lm-search::placeholder{color:var(--dim)}
+.lm-contact-list{max-height:470px;overflow:auto;padding:6px}
+.lm-contact{width:100%;display:flex;align-items:center;gap:10px;padding:10px;border:0;border-radius:12px;background:transparent;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.lm-contact:hover,.lm-contact.active{background:rgba(217,184,115,.14)}
+.lm-avatar{width:36px;height:36px;flex:none;border-radius:50%;display:grid;place-items:center;color:#3a1a13;background:linear-gradient(145deg,#e5c987,#9b6c37);font-weight:700;font-size:.9rem;box-shadow:0 0 12px rgba(217,184,115,.16)}
+.lm-contact-name{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.92rem}
+.lm-count{display:block;color:var(--dim);font-size:.75rem;margin-top:2px}
+.lm-conversation{display:flex;flex-direction:column;background:radial-gradient(ellipse at 50% 0%,rgba(217,184,115,.09),transparent 65%),rgba(28,5,14,.35)}
+.lm-convo-head{display:flex;align-items:center;gap:10px;padding:13px 16px;border-bottom:1px solid rgba(217,184,115,.18);background:rgba(217,184,115,.06)}
+.lm-convo-head h3{margin:0;color:var(--gold);font-size:1.08rem;font-weight:600}
+.lm-convo-head small{display:block;color:var(--dim);font-size:.78rem;margin-top:2px}
+.lm-back{display:none;border:1px solid rgba(217,184,115,.35);background:rgba(217,184,115,.1);color:var(--gold);border-radius:99px;padding:5px 10px;font:inherit;cursor:pointer}
+.lm-thread{flex:1;min-height:300px;max-height:470px;overflow:auto;padding:22px 18px;display:flex;flex-direction:column;gap:14px}
+.lm-date{text-align:center;color:var(--dim);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.lm-bubble{align-self:flex-start;max-width:min(88%,620px);padding:13px 16px;border:1px solid rgba(217,184,115,.28);border-radius:5px 18px 18px 18px;background:linear-gradient(145deg,rgba(92,20,38,.95),rgba(48,8,20,.96));color:var(--ink);font-size:1rem;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;box-shadow:0 5px 18px rgba(0,0,0,.18)}
+.lm-bubble::before{content:"✦";display:block;color:var(--gold);font-size:.68rem;margin-bottom:5px}
+.lm-empty{color:var(--dim);text-align:center;padding:26px 12px;font-size:.9rem}
+.lm-foot{padding:10px 16px;border-top:1px solid rgba(217,184,115,.16);color:var(--dim);font-size:.78rem;text-align:center}
+@media(max-width:640px){
+ .last-chat{grid-template-columns:1fr;min-height:420px}
+ .lm-contacts{display:block}
+ .lm-conversation{display:none;min-height:420px}
+ .last-chat.lm-chat-open .lm-contacts{display:none}
+ .last-chat.lm-chat-open .lm-conversation{display:flex}
+ .lm-back{display:inline-block}
+ .lm-contact-list{max-height:58vh}
+ .lm-thread{min-height:280px;max-height:55vh}
+}
+
+
+/* Last Messages · Class of 2027 group chat */
+.lm-group-chat{margin-top:16px;border:1px solid rgba(217,184,115,.3);border-radius:20px;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,rgba(217,184,115,.1),transparent 62%),rgba(28,5,14,.48)}
+.lm-group-head{display:flex;align-items:center;gap:12px;padding:15px 18px;border-bottom:1px solid rgba(217,184,115,.2);background:rgba(217,184,115,.07)}
+.lm-group-avatar{width:42px;height:42px;display:grid;place-items:center;flex:none;border-radius:50%;background:linear-gradient(145deg,#e5c987,#9b6c37);color:#3a1a13;font-size:1.2rem;box-shadow:0 0 15px rgba(217,184,115,.18)}
+.lm-group-head h3{margin:0;color:var(--gold);font-size:1.05rem}
+.lm-group-head small{display:block;color:var(--dim);font-size:.78rem;margin-top:3px}
+.lm-group-star{margin-left:auto;color:var(--gold);font-size:1.25rem}
+.lm-group-tools{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid rgba(217,184,115,.14)}
+.lm-group-tools .lm-search{flex:1}
+#lmResultCount{color:var(--dim);font-size:.76rem;white-space:nowrap}
+.lm-group-feed{height:min(65vh,650px);min-height:360px;overflow:auto;padding:20px clamp(12px,3vw,28px);display:flex;flex-direction:column;gap:18px;background-image:radial-gradient(rgba(217,184,115,.09) .7px,transparent .7px);background-size:22px 22px}
+.lm-group-message{max-width:min(88%,720px);align-self:flex-start}
+.lm-group-message.lm-right{align-self:flex-end}
+.lm-group-message.lm-right .lm-group-person{justify-content:flex-end;margin:0 5px 6px 0;flex-direction:row-reverse}
+.lm-group-message.lm-right .lm-group-bubble{border-radius:17px 5px 17px 17px;background:linear-gradient(145deg,rgba(39,34,76,.97),rgba(19,16,49,.97));border-color:rgba(217,184,115,.42);text-align:left}
+.lm-group-message.lm-left .lm-group-bubble{border-radius:5px 17px 17px 17px}
+.lm-group-person{display:flex;align-items:center;gap:8px;margin:0 0 6px 5px}
+.lm-group-person .lm-avatar{width:27px;height:27px;font-size:.68rem}
+.lm-sender{font-size:.82rem;color:var(--gold);font-weight:650;letter-spacing:.015em}
+.lm-group-bubble{padding:12px 15px;border:1px solid rgba(217,184,115,.28);border-radius:5px 17px 17px 17px;background:linear-gradient(145deg,rgba(92,20,38,.96),rgba(48,8,20,.96));color:var(--ink);font-size:.97rem;line-height:1.58;white-space:pre-wrap;overflow-wrap:anywhere;box-shadow:0 5px 18px rgba(0,0,0,.18)}
+@media(max-width:640px){.lm-group-feed{height:65vh;min-height:340px;padding:16px 10px}.lm-group-message{max-width:96%}.lm-group-tools{padding:10px;gap:8px}#lmResultCount{font-size:.7rem}}
+
+
+
+/* Mobile layout refinements */
+@media (max-width: 640px) {
+  html, body { width: 100%; overflow-x: hidden; }
+  body { min-height: 100svh; }
+  header {
+    width: calc(100% - 20px);
+    margin: 12px auto 0;
+    padding: 20px 14px 16px;
+    border-radius: 20px;
+  }
+  h1 { font-size: clamp(2rem, 10vw, 3rem); line-height: 1.08; }
+  header p { font-size: .92rem; }
+  #q {
+    width: 100%;
+    min-height: 46px;
+    font-size: 16px;
+  }
+  .tools {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .tools button {
+    min-width: 0;
+    min-height: 42px;
+    padding: 8px 7px;
+    font-size: .82rem;
+    line-height: 1.2;
+    white-space: normal;
+  }
+  #az {
+    width: calc(100% - 20px);
+    max-width: none;
+    margin-top: 10px;
+    padding: 7px 9px;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap;
+    border-radius: 14px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  #az::-webkit-scrollbar { display: none; }
+  #az button { flex: 0 0 auto; min-width: 30px; min-height: 34px; padding: 5px 8px; }
+  #grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px 8px;
+    width: 100%;
+    margin: 0;
+    padding: 22px 12px 48px;
+  }
+  .cell { min-width: 0; }
+  .cell svg { width: min(100%, 108px); }
+  .cell span {
+    max-width: 100%;
+    margin-top: 5px;
+    padding: 4px 6px;
+    font-size: .78rem;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+  }
+  .tip { display: none; }
+  #sm {
+    width: calc(100% - 20px);
+    margin: 0 auto 44px;
+    padding: 14px;
+    gap: 12px;
+  }
+  .mention { padding: 18px 14px; }
+  #ov {
+    padding: calc(10px + env(safe-area-inset-top, 0px)) 9px
+             calc(10px + env(safe-area-inset-bottom, 0px));
+  }
+  .card {
+    width: 100%;
+    max-width: 100%;
+    padding: 58px 15px 20px;
+    border-radius: 19px;
+  }
+  #navs { top: 13px; left: 12px; }
+  #navs button { min-width: 42px; min-height: 36px; }
+  #x { top: 10px; right: 12px; padding: 5px 8px; }
+  .top { gap: 12px; align-items: center; }
+  .top svg { width: 82px; }
+  .top h2 { min-width: 0; font-size: 1.55rem; overflow-wrap: anywhere; }
+  .sups { margin-top: 16px; padding: 12px; }
+  .sups ul { columns: 1; }
+  .mid { gap: 16px; margin: 18px 0; }
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .fact { min-width: 0; padding: 11px 10px; }
+  .fact div { font-size: 1rem; overflow-wrap: anywhere; }
+  .row { gap: 16px; }
+  .vinyl { width: 150px; height: 150px; }
+  .sheet {
+    width: 100%;
+    max-height: 82svh;
+    padding: 20px 7px 10px 17px;
+  }
+  .sheet h3 { font-size: 1.5rem; }
+  #lb { padding-right: 12px; font-size: 1.2rem; }
+  .super-list, .senior-grid { grid-template-columns: minmax(0, 1fr); }
+  .stat-category li { grid-template-columns: 34px minmax(0, 1fr); gap: 7px; }
+  .stat-category li b { grid-column: 2; white-space: normal; }
+  .last-chat { gap: 10px; }
+  .lm-group-head { padding: 12px; }
+  .lm-group-tools { flex-wrap: wrap; }
+  .lm-group-tools .lm-search { min-width: 0; }
+  .lm-group-feed { min-height: 320px; }
+}
+@media (max-width: 380px) {
+  #grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 5px; padding-left: 8px; padding-right: 8px; }
+  .cell span { font-size: .72rem; }
+  .tools button { font-size: .76rem; }
+  .facts { grid-template-columns: 1fr 1fr; }
+}
+
+
+/* Transferred Netlify constellation + photobooth; scoped to the new views. */
+#yearbookConstellation{max-width:990px;margin:34px auto 12px;padding:24px 22px 30px;background:rgba(48,8,20,.84);backdrop-filter:blur(8px);border-radius:28px;text-align:center}
+#yearbookConstellation h2{font-size:clamp(2rem,5vw,3.2rem);font-weight:400;font-style:italic;margin:0 0 8px}
+#yearbookConstellation .sky-intro{color:var(--dim);margin:0 auto 22px;max-width:34rem}
+#yearbookConstellation .byline{color:var(--gold);letter-spacing:.12em;font-size:.82rem;margin:0 0 14px}
+#yearbookConstellation #q{display:block;margin:0 auto 12px;width:min(360px,100%);min-height:44px}
+#yearbookConstellation .tools{max-width:760px;margin:0 auto 22px}
+#sky{position:relative;max-width:990px;margin:0 auto}
+#skySvg{display:block;width:100%;height:auto;overflow:visible;touch-action:manipulation}
+#skySvg .lines{fill:none;stroke:var(--gold);stroke-opacity:.34;stroke-width:1.2}
+#skySvg .stars use{transform-box:fill-box;transform-origin:center;transition:transform .25s,opacity .25s;animation:netIgnite .6s var(--d) cubic-bezier(.2,1.4,.4,1) backwards}
+#skySvg .stars .hot use{transform:scale(1.9)}
+#skySvg.searching .stars use{opacity:.16}
+#skySvg.searching .stars .hit use{opacity:1;transform:scale(1.7)}
+@keyframes netIgnite{from{opacity:0;transform:scale(0)}}
+#skyName{position:absolute;left:0;top:0;padding:5px 12px;border-radius:8px;background:var(--paper);color:var(--paper-ink);font-weight:600;font-size:.95rem;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .15s}
+#skyName.on{opacity:1}
+#yearbookConstellation .booth-shortcut{display:inline-flex;flex-direction:column;align-items:center;margin-top:22px;padding:12px 24px;border:1px solid rgba(255,255,255,.22);border-radius:16px;background:rgba(255,255,255,.08);color:var(--ink);font:inherit;text-decoration:none}
+#yearbookConstellation .booth-shortcut strong{color:var(--gold);font-size:1.2rem}
+#yearbookConstellation .booth-shortcut span{color:var(--dim);font-size:.9rem;margin-top:3px}
+#photoboothPage{max-width:1280px;margin:0 auto;padding:34px clamp(18px,4vw,48px) 100px;--night-2:#4b1022;--deep:#2b0711;--raise:#5f172c;--line:rgba(242,198,107,.26);--paper:#f8efdc;--paper-ink:#4a2418;--wax:#c23a35}
+#photoboothPage .page-head{padding:clamp(34px,6vw,72px) 0 clamp(24px,4vw,44px)}
+#photoboothPage .page-head h2{font:600 clamp(2.8rem,8vw,5.4rem)/.95 var(--serif)}
+#photoboothPage .page-head p{max-width:34rem;margin-top:16px;font-size:1.15rem;color:var(--dim)}
+#photoboothPage .booth{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:clamp(28px,5vw,72px);align-items:start}
+#photoboothPage .booth button{font:inherit}
+#photoboothPage .btn{padding:12px 20px;border:1.5px solid var(--line);border-radius:12px;background:var(--deep);color:var(--ink);line-height:1.3;transition:transform .15s,background .15s}
+#photoboothPage .btn:hover:not(:disabled){background:var(--raise)}
+#photoboothPage .btn:disabled{opacity:.5;cursor:not-allowed}
+#photoboothPage .btn.primary{background:var(--gold);border-color:var(--gold);color:var(--deep)}
+#photoboothPage .cabin{padding:clamp(12px,2vw,22px);border-radius:26px;background:var(--deep)}
+#photoboothPage .screen{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:14px;background:#1d0a10;isolation:isolate}
+#photoboothPage .screen video{position:absolute;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none}
+#photoboothPage .screen canvas{position:absolute;inset:0;width:100%;height:100%}
+#photoboothPage .curtain{position:absolute;top:0;bottom:0;width:50.5%;background:repeating-linear-gradient(90deg,#6d1429 0,#a3263f 18px,#7d1830 34px,#5b1023 46px);transition:transform 1s cubic-bezier(.6,0,.2,1)}
+#photoboothPage .curtain::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 62%,rgba(29,5,14,.55))}
+#photoboothPage .curtain.left{left:0}#photoboothPage .curtain.right{right:0}
+#photoboothPage .screen.on .curtain.left{transform:translateX(-101%)}#photoboothPage .screen.on .curtain.right{transform:translateX(101%)}
+#photoboothPage .sign{position:absolute;left:50%;top:50%;width:min(290px,76%);padding:18px 20px;background:var(--paper);color:var(--paper-ink);border-radius:4px;font-weight:600;line-height:1.4;text-align:center;transform:translate(-50%,-50%) rotate(-2deg);transition:opacity .25s}
+#photoboothPage .screen.on .sign{opacity:0;visibility:hidden}
+#photoboothPage .count{position:absolute;inset:0;display:grid;place-items:center;font:600 clamp(7rem,24vw,14rem)/1 var(--serif);color:#fff;text-shadow:0 4px 30px rgba(0,0,0,.55)}
+#photoboothPage .pose{position:absolute;left:0;right:0;bottom:4%;text-align:center;font:600 clamp(1.3rem,4vw,2.1rem)/1.15 var(--serif);color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.85)}
+#photoboothPage .flash{position:absolute;inset:0;background:#fffaf0;opacity:0;pointer-events:none}
+#photoboothPage .cabin-row{display:flex;align-items:center;gap:16px;margin:18px 0 16px}
+#photoboothPage .pips{display:flex;gap:7px;flex:none;list-style:none;margin:0;padding:0}
+#photoboothPage .pips li{width:16px;height:16px;border-radius:50%;border:2px solid var(--gold)}
+#photoboothPage .pips .done{background:var(--gold)}#photoboothPage .pips .now{border-color:#fff;background:var(--wax)}
+#photoboothPage .booth-actions,#photoboothPage .tray-actions{display:flex;flex-wrap:wrap;gap:10px}
+#photoboothPage .error{margin-top:14px;padding:12px 16px;border-radius:10px;background:#f7d8cc;color:#6b1414}
+#photoboothPage .booth-options{display:grid;gap:22px;margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
+#photoboothPage .booth-options fieldset{border:0;padding:0;margin:0;min-width:0}
+#photoboothPage .booth-options legend,#photoboothPage .caption{font-weight:600}
+#photoboothPage .picks{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#photoboothPage .pick{position:relative;display:flex;align-items:center;gap:9px;padding:8px 14px 8px 9px;border-radius:10px;border:1.5px solid var(--line);cursor:pointer}
+#photoboothPage .pick input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+#photoboothPage .pick:has(:checked){border-color:var(--gold);background:var(--raise)}
+#photoboothPage .pick i{width:26px;height:26px;border-radius:5px;border:1px solid rgba(255,255,255,.3)}
+#photoboothPage .film-classic{background:linear-gradient(135deg,#fcf9f3,#8a8585 50%,#111)}#photoboothPage .film-sepia{background:linear-gradient(135deg,#ffeece,#9c7552 50%,#28140c)}#photoboothPage .film-cherry{background:linear-gradient(135deg,#ffe6d8,#b56070 50%,#3a0618)}#photoboothPage .film-flash{background:linear-gradient(135deg,#ffd98c,#e0705a 50%,#2f5f8f)}
+#photoboothPage .paper-cream{background:#f8efdc}#photoboothPage .paper-cherry{background:#7d1830}#photoboothPage .paper-ink{background:#191315}#photoboothPage .paper-checker{background:repeating-conic-gradient(#7d1830 0 25%,#f8efdc 0 50%) 0 0/13px 13px}
+#photoboothPage .caption{display:block}#photoboothPage .caption input{display:block;width:min(340px,100%);height:46px;margin-top:10px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--night-2);font-weight:400;color:var(--ink)}
+#photoboothPage .tray{scroll-margin-top:14px}#photoboothPage .slot{position:relative;z-index:1;height:18px;border-radius:9px;background:#170409;box-shadow:0 0 0 5px var(--raise)}
+#photoboothPage .tray-window{overflow:hidden;margin:-6px auto 0;padding:0 8px 18px}#photoboothPage .strip{position:relative;box-shadow:0 8px 18px rgba(20,2,8,.5);transition:transform 2.6s steps(16)}
+#photoboothPage .strip.in{transform:translateY(-104%);transition:transform .45s ease-in}#photoboothPage .strip canvas{display:block;width:100%;height:auto}
+#photoboothPage .strip button{position:absolute;left:6.67%;width:86.66%;height:21.67%;padding:0;border:0;background:none;color:#fff;font-weight:600}
+#photoboothPage .strip button:nth-of-type(1){top:2.22%}#photoboothPage .strip button:nth-of-type(2){top:25%}#photoboothPage .strip button:nth-of-type(3){top:47.78%}#photoboothPage .strip button:nth-of-type(4){top:70.56%}
+#photoboothPage .strip button span{display:grid;place-items:center;height:100%;background:rgba(43,7,17,.72);opacity:0;transition:opacity .15s}
+#photoboothPage .strip button:focus-visible span{opacity:1}
+#photoboothPage .tray-actions .btn{flex:1}#photoboothPage .hint{margin-top:14px;color:var(--dim);font-size:1rem;text-align:center}
+#photoboothPage .booth-aside{min-width:0}#photoboothPage .booth-aside h3{font:600 1.25rem var(--serif);margin:0 0 10px;color:var(--gold)}
+#photoboothPage .booth-aside p{color:var(--dim);font-size:.95rem;margin:0 0 12px}#photoboothPage .booth-aside .tray{margin-top:18px}
+#photoboothPage .booth-back{margin-bottom:14px;padding:8px 14px;border:1px solid var(--line);border-radius:99px;background:rgba(255,255,255,.08);color:var(--ink)}
+@media(max-width:900px){#photoboothPage .booth{grid-template-columns:1fr}#photoboothPage .booth-aside{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}#photoboothPage .booth-aside .tray{margin-top:0}}
+@media(max-width:560px){#yearbookConstellation{margin:20px 12px 8px;padding:20px 10px 24px}#photoboothPage .booth-aside{grid-template-columns:1fr}#photoboothPage .cabin-row{align-items:flex-start;flex-direction:column}#photoboothPage .booth-actions .btn{flex:1}#photoboothPage .page-head h2{font-size:clamp(2.6rem,14vw,4rem)}}
+@media(prefers-reduced-motion:reduce){#skySvg .stars use{animation:none}#photoboothPage .curtain,#photoboothPage .strip{transition:none}}
+
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <radialGradient id="halo"><stop offset="0" stop-color="#2a0510" stop-opacity=".9"/><stop offset=".55" stop-color="#2a0510" stop-opacity=".55"/><stop offset="1" stop-color="#2a0510" stop-opacity="0"/></radialGradient>
+  <filter id="soft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="4"/></filter>
+  <filter id="soft2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation=".9"/></filter>
+<radialGradient id="netlify-glow"><stop offset="0" stop-color="#f2c66b" stop-opacity=".6"/><stop offset=".5" stop-color="#f2c66b" stop-opacity=".2"/><stop offset="1" stop-color="#f2c66b" stop-opacity="0"/></radialGradient><symbol id="netlify-star" viewBox="0 0 100 100"><circle cx="50" cy="48" r="48" fill="url(#netlify-glow)"/><polygon points="52.3,20.1 60.4,37.8 79.2,43 64.8,56.1 65.7,75.6 48.8,66 30.6,72.8 34.4,53.8 22.3,38.6 41.6,36.4" fill="#fde6c4" stroke="#fde6c4" stroke-width="8" stroke-linejoin="round"/></symbol>
+</svg>
+<canvas id="bg"></canvas>
+
+<section id="yearbookConstellation" aria-label="Class of 2027 star constellation">
+  <h2>Class of 2027</h2>
+  <p class="byline">BY HAARUNYA JAISHANKAR</p>
+  <p class="sky-intro">Tap any star to read about the person behind it.</p>
+  <input id="q" type="search" placeholder="Search a name…" aria-label="Search by name">
+  <div class="tools"><button id="stb">✦ Class stats</button><button id="supb">✧ Superlatives</button><button id="senb">★ Senior statistics</button><button id="wallb">🏆 Wall of Fame</button><button id="shameb">🚫 Wall of Shame</button><button id="lastb">✉ Last Messages</button><button id="boothb">📸 Photobooth</button><button id="snd">♪ Sound off</button></div>
+  <div id="sky"><svg id="skySvg" role="img" aria-label="The numbers 2027 made of stars"></svg><div id="skyName" aria-live="polite"></div></div>
+</section>
+
+<nav id="az" aria-label="Jump to letter"></nav>
+<main id="grid"></main>
+<section id="sm"></section>
+<p id="none">No star by that name.</p>
+
+
+<section id="photoboothPage" hidden aria-label="Photobooth">
+  <button type="button" class="booth-back" id="boothBack">← Back to the stars</button>
+  <div class="page-head"></div>
+  <div class="booth">
+    <div class="booth-main">
+      <div class="cabin">
+        <div class="screen" id="bScreen">
+          <video id="bVideo" playsinline muted></video><canvas id="bLive"></canvas>
+          <div class="curtain left"></div><div class="curtain right"></div>
+          <div class="sign">Your photos stay on this device. Nothing is uploaded.</div>
+          <div class="count" id="bCount" aria-live="polite"></div><div class="pose" id="bPose"></div><div class="flash" id="bFlash"></div>
+        </div>
+        <div class="cabin-row"><ol class="pips" id="bPips" aria-label="Photo progress"><li></li><li></li><li></li><li></li></ol><span id="bSay" aria-live="polite">Turn on the camera to begin.</span></div>
+        <div class="booth-actions"><button class="btn primary" id="bGo" type="button">Turn on camera</button><button class="btn" id="bFlip" type="button" hidden>Flip camera</button><button class="btn" id="bPick" type="button">Use saved photos</button><input id="bFiles" type="file" accept="image/*" multiple hidden></div>
+        <p class="error" id="bErr" role="alert" hidden></p>
+        <div class="booth-options">
+          <fieldset><legend>Film</legend><div class="picks" id="bFilms"></div></fieldset>
+          <fieldset><legend>Strip</legend><div class="picks" id="bPapers"></div></fieldset>
+          <label class="caption">Caption<input id="bCaption" type="text" maxlength="70" placeholder="A little note for the yearbook…"></label>
+        </div>
+      </div>
+    </div>
+    <aside class="booth-aside">
+      <div><h3>Your photo strip</h3><div class="tray" id="bTray"><div class="slot"></div><div class="tray-window"><div class="strip" id="bStrip"><canvas id="bCanvas" width="1200" height="3600"></canvas><button type="button" aria-label="Retake photo 1"><span>Retake photo 1</span></button><button type="button" aria-label="Retake photo 2"><span>Retake photo 2</span></button><button type="button" aria-label="Retake photo 3"><span>Retake photo 3</span></button><button type="button" aria-label="Retake photo 4"><span>Retake photo 4</span></button></div></div></div>
+        <div class="tray-actions"><button class="btn primary" id="bSave" type="button" disabled>Download strip</button><button class="btn" id="bShare" type="button" hidden>Share</button></div>
+    </aside>
+  </div>
+</section>
+
+<div id="ov" role="dialog" aria-modal="true" aria-label="Student profile">
+  <div class="card"><button id="x" aria-label="Close">×</button><div id="navs"><button id="pv" aria-label="Previous student">‹</button><button id="nx" aria-label="Next student">›</button></div><div id="detail"></div></div>
+</div>
+
+<div id="lt"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="lh"><button id="lc" aria-label="Close letter">×</button><h3 id="lh"></h3><div id="lb"></div></div></div>
+
+<script>
+/* ============ EDIT YOUR CLASS HERE ============
+   Add one object per student. Anyone missing gets a placeholder. */
+const STUDENTS = [
+{
+"name": "A.Srishanmugapriya",
+"uni": "IIT",
+"job": "I don't know",
+"sup": [
+"The good girl"
+],
+"song": {
+"title": "Waka Waka (This Time for Africa) - K-Mix",
+"artist": "Shakira",
+"url": ""
+},
+"msg": "Esperamos que no sea un adiós, sino un hasta luego.",
+"mem": "",
+"talent": "Didn’t share one",
+"sleep": "6 hrs",
+"sleepN": 6
+},
+{
+"name": "Aadhavan",
+"uni": "IIT M",
+"job": "19th century Railroad Baron",
+"sup": [],
+"song": {
+"title": "Orpheus in the Underworld: Infernal Galop",
+"artist": "Jacques Offenbach",
+"url": ""
+},
+"msg": "Reunion when???",
+"mem": "",
+"talent": "Didn’t share one",
+"sleep": "7 hrs",
+"sleepN": 7
+},
+{
+"name": "Aarushi Malla",
+"uni": "AIIMS",
+"job": "DANCERRRRR",
+"sup": [],
+"song": {
+"title": "Story of My Life",
+"artist": "One Direction",
+"url": ""
+},
+"msg": "I am gonna miss uu guysss soo much...Honestly met the best people of my lifeee.",
+"mem": "Alumni meet 2025 dance practice , stay backs were so fun felt like i was around my people. Our everyday corridor conversations will miss that a lott and Of course the trip we had such a great time , staying up at night playing games, having meals together and sharing rooms had such a great time with my people.",
+"talent": "SLEEPING DURING CLASS",
+"sleep": "6 hrs",
+"sleepN": 6
+},
+{
+"name": "Aathreya",
+"uni": "Haps academy , coimbatore",
+"job": "Captain of a commercial airliner. ‘Cleared for takeoff’ sounds like the perfect way to start every workday.",
+"sup": [
+"Best duo in class in all formats (with Sanjay Ramanan)"
+],
+"song": {
+"title": "Sweater Weather",
+"artist": "The Neighbourhood",
+"url": ""
+},
+"msg": "Only two years here, but I somehow unlocked the full school experience. Thanks for the laughs, the memories, and surviving this journey together. All the best, everyone!!!!",
+"mem": "I have so many amazing memories with my friends, but the one that always comes to mind is when a few of us used to bunk a couple of classes just to play or simply hang out and kill time. One day, we got caught by a few teachers, and the way we came up with explanations on the spot was absolutely CRAZY! We hadn’t planned anything beforehand, but somehow everything just clicked. We escaped purely because of the chemistry we had as a group. Definitely one of the funniest memories I’ll never forget!",
+"talent": "Didn’t share one",
+"sleep": "6 hrs",
+"sleepN": 6
+},
+{
+"name": "Aayushi Chirayu Padhiar",
+"uni": "University of Durham",
+"job": "Psychologist and a professor who owns a cafe with a flower shop and bookstore in the back",
+"sup": [
+"Most likely to hide a book inside a textbook ×2",
+"Sunshine partner"
+],
+"song": {
+"title": "Khaana Khaake",
+"artist": "Pritam, Amitabh Bhattacharya",
+"url": ""
+},
+"msg": "Okay so, I don't know most of you guys, but I do hope I managed to bring just a little bit of happiness to atleast one of you guys with my silly self and uhh, even if I don't know you, I'm gonna miss you guys wayyyyy too much, even if we don't like each other",
+"mem": "One of the best memories I've had in 11th was our trip, we laughed, enjoyed and had WAYYY too much fun, especially in our rooms, making cake, and also the fun reels along with bonding with some of the new kids, I'm genuinely so glad I joined that trip and also all the times I did comparing, especially with Haarunya, we had way too much fun in making the script and talking on stage (Ours will always be the best) and in 12th?? Uhhh, Well, until now, it was our hangout at Haarunya's house where I bonded with so many people, or the countless laughs we had in the bus even going so far as falling down while laughing and ending up laughing even more, oh, and also writing my book and poetry for a while. Mwah, :)",
+"talent": "I don't remember what I wrote",
+"sleep": "Under 4 hrs",
+"sleepN": 3
+},
+{
+"name": "ABHIJAY I",
+"uni": "CERN",
+"job": "Food Critic( i just wanna eat :/)",
+"sup": [
+"Biggest sideburns"
+],
+"song": {
+"title": "Too Sweet",
+"artist": "Hozier",
+"url": ""
+},
+"msg": "\"Good morning, and in case I don't see ya: Good afternoon, good evening, and good night!\"",
+"mem": "",
+"talent": "Didn’t share one",
+"sleep": "6 hrs",
+"sleepN": 6
+},
+{
+"name": "Abhiprithi S",
+"uni": "VIT",
+"job": "Dermatologist",
+"sup": [],
+"song": {
+"title": "Maula Mere Maula",
+"artist": "Roop Kumar Rathod, Sayeed Quadri",
+"url": ""
+},
+"msg": "It's time for us to be who we are.",
+"mem": "meow",
+"talent": "i can sleep even when people are shouting into my ears.",
+"sleep": "7 hrs",
+"sleepN": 7
+},
+{
+"name": "Adithya parthasarathy",
+"uni": "NUS / IITM",
+"job": "professional slacker",
+"sup": [
+"Mr. Sigma"
+],
+"song": {
+"title": "Dying Stars",
+"artist": "Tors",
+"url": ""
+},
+"msg": "Rep over regret mate.........let the jawline talk, WHO IS GONNA CARRY THE BOATS AND THE LOGS",
+"mem": "- water wars\n- cold wars( anish x akash) rip\n- random ragebaits",
+"talent": "irresistible charm ✌🏻",
+"sleep": "Under 4 hrs",
+"sleepN": 3
+},
+{
+"name": "Aditya",
+"uni": "Madras Medical College",
+"job": "Ophthalmologist",
+"sup": [
+"Anime encyclopedia",
+"Most (superficially) stoned"
+],
+"song": {
+"title": "Breed",
+"artist": "Nirvana",
+"url": ""
+},
+"msg": "See yall at the next protest",
+"mem": "Goofing off in class and hitting the mall every now and then",
+"talent": "Can recite the alphabet backwards in just under 5 minutes",
+"sleep": "5 hrs",
+"sleepN": 5
+},
+{
+"name": "Advik Vidhyasagar",
+"uni": "Mmc",
+"job": "Artist",
+"sup": [
+"Most likely to go bald first",
+"Most idiotic person (“he’s much weirder”)",
+"Most likely to get beaten up by someone"
+],
+"song": {
+"title": "Burning in Desire",
+"artist": "Chris Grey",
+"url": ""
+},
+"msg": "SIXX SEVENNNN",
+"mem": "",
+"talent": "Didn’t share one",
+"sleep": "5 hrs",
+"sleepN": 5
+},
+{
+"name": "Adya Acharya",
+"uni": "Any GMC 🙏",
+"job": "MASSIVELY tipped starbucks employee :)",
+"sup": [],
+"song": {
+"title": "Best Time",
+"artist": "Brent Faiyaz",
+"url": ""
+},
+"msg": "ByeByeBye",
+"mem": "",
+"talent": "Didn’t share one",
+"sleep": "5 hrs",
+"sleepN": 5
+},
+{
+"name": "AJ Shruti",
+"uni": "NIT Trichy",
+"job": "lead guitarist in a rock band",
+"sup": [],
+"song": {
+"title": "Local Boys",
+"artist": "Anirudh Ravichander, Dhanush",
+"url": ""
+},
+"msg": "we made it.",
+"mem": "",
+"talent": "Didn’t share one",
+"sleep": "Under 4 hrs",
+"sleepN": 3
+},
+{
+"name": "Akash L C",
+"uni": "IIT-M",
+"job": "Musician, Artist",
+"sup": [],
+"song": {
+"title": "Lutt Le Gaya (From \"Dhurandhar\")",
+"artist": "Shashwat Sachdev, Simran Choudhary",
+"url": ""
+},
+"msg": "A lot of fun and stressful days made up our journey in FGS. Let's together see what our future holds for us.",
+"mem": "Last minute farewell dance practice and performance",
+"talent": "I can create professional standard ppts and videos",
+"sleep": "5 hrs",
+"sleepN": 5
+},
+{
+"name": "Akshara P",
+"uni": "IIT",
+"job": "404: Dream job not found.",
+"sup": [
+"Most likely to become a dog parent",
+"Totally captivating and stunning"
+],
+"song": {
+"title": "Kadhaippoma (From \"Oh My Kadavule\")",
+"artist": "Leon James, Sid Sriram, Ko Sesha",
+"url": ""
+},
+"msg": "Bye... for now. 👋",
+"mem": "",
+"talent": "Sleeping Anywhere, Anytime",
+"sleep": "7 hrs",
+"sleepN": 7
+},
+{
+"name": "Akshaya Raguraman",
+"uni": "Anything that comes my way",
+"job": "Social service",
+"sup": [],
+"song": {
+"title": "Scylla (EPIC: The Musical) - Versión en Español Latino",
+"artist": "David Delgado, ARIKA",
+"url": ""
+},
+"msg": "It was fun while it lasted",
+"mem": "",
+"talent": "Didn’t share one",
+"sleep": "5 hrs",
+"sleepN": 5
+},
+{
+"name": "Anirudh R",
+"uni": "IIT MADRAS",
+"job": "Full-Time Time Traveler",
+"sup": [],
+"song": {
+"title": "Way Down We Go",
+"artist": "KALEO",
+"url": ""
+},
+"msg": "If any of you end up rich and famous, just remember who let you copy their homework",
+"mem": "",
+"talent": "a yapping bomb",
+"sleep": "6 hrs",
+"sleepN": 6
+},
+{
+"name": "Anish Sasanapuri",
+"uni": "IIT MADRAS",
+"job": "Minecraft Streamer",
+"sup": [
+"Most likely to become a cricketer",
+"Most likely to gaslight / ragebait",
+"Most likely to have multiple personalities"
+],
+"song": {
+"title": "Memories",
+"artist": "Maroon 5",
+"url": ""
+},
+"msg": "Goodbye all :) !",
+"mem": "Every memory was so precious",
+"talent": "I can sing yayy",
+"sleep": "5 hrs",
+"sleepN": 5
+},
+{
+"name": "Archita Gupta",
+"uni": "IIM",
+"job": "AI Analyst",
+"sup": [
+"Best gossiper duo (with Mythraa H)"
+],
+"song": {
+"title": "That’s So True",
+"artist": "Gracie Abrams",
+"url": ""
+},
+"msg": "Some chapters close, Some begin- cheers to us!",
+"mem": "",
+"talent": "Didn’t share one",
+"sleep": "5 hrs",
+"sleepN": 5
+},
+{
+"name": "Arjun Jaiganesh",
+"uni": "RWTH Aaechn",
+"job": "Automobile engineer",
+"sup": [
+"Pani Karadi",
+"Cutest person"
+],
+"song": {
+"title": "poster boy",
+"artist": "2hollis",
+"url": ""
+},
+"msg": "HALLO",
+"mem": "Playing football in class using old pens and goal post as table and door.",
+"talent": "Read people.",
+"sleep": "7 hrs",
+"sleepN": 7
+},
+{
+"name": "Ashvath Krishnaraj",
+"uni": "IIT MADRAS",
+"job": "SOCIAL ACTIVIST",
+"sup": [],
+"song": {
+"title": "Arabic Kuthu - Halamithi Habibo (From \"Beast\")",
+"artist": "Anirudh Ravichander, Jonita Gandhi",
+"url": ""
+},
+"msg": "You have to believe that you are the best, or else you have to stay home.",
+"mem": "",
+"talent": "Didn’t share one",
+"sleep": "7 hrs",
+"sleepN": 7
+},
+{
+"name": "Ashwin.S",
+"uni": "IIT Madras",
+"job": "Become a footballer like Lionel Messi",
+"sup": [],
+"song": {
+"title": "Circles",
+"artist": "Post Malone",
+"url": ""
+},
+"msg": "Came to become a nerdy boy working hard for JEE, got great friends, made beautiful memories with them, became a memory that I would remember today, tomorrow and forever in my life. Thanks for this wonderful environment that u guys have provided me",
+"mem": "",
+"talent": "Badminton player",
+"sleep": "6 hrs",
+"sleepN": 6
+},
+{
+"name": "Atharv Tankhiwale",
+"uni": "IIT Bombay",
+"job": "CEO of Last-Minute Motivation Pvt. Ltd., incharge of OVERPLANNIG",
+"sup": [
+"Most likely to speedrun life"
+],
+"song": {
+"title": "Sunroof",
+"artist": "Nicky Youre, hey daisy",
+"url": ""
+},
+"msg": "To all who are down after a defeat, do you think losing is proof of weakness? After you've fallen, can you stand up and walk again? If all you do is stay there — that's the real weakness. But if you work through it, there's a moment waiting for you. It all depends on if you have it in you in that moment or not. It doesn't really matter what happens in the future, or if you can top the next exam. The joy you feel beating the marks that once beat you, and when you're able to pull out 120% of your potential, is everything.",
+"mem": "",
+"talent": "Didn’t share one",
+"sleep": "8 hrs",
+"sleepN": 8
+},
+{
+"name": "Bhavana Prabaharan",
+"uni": "actual iit (lowk passion NFSU)",
+"job": "dancer/sm kind at FSLs",
+"sup": [],
+"song": {
+"title": "Teenage Dream",
+"artist": "Stephen Dawes",
+"url": ""
+},
+"msg": "Here's to the memories we'll never forget and the dreams we'll never stop chasing.",
+"mem": "the farewell dance practice, a chaotic way of getting permissions, playing in class and singing together.",
+"talent": "I can skate and im good at crafts and photography",
+"sleep": "5 hrs",
+"sleepN": 5
+},
+{
+"name": "Budi Vijayasree Thej",
+"uni": "NIT Trichy",
+"job": "To own and run a boutique pet fish aquarium store.",
+"sup": [],
+"song": {
+"title": "Blinding Lights",
+"artist": "The Weeknd",
+"url": ""
+},
+"msg": "Just be happy and chill",
+"mem": "",
+"talent": "I am good at aquascaping",
+"sleep": "7 hrs",
+"sleepN": 7
+},
+{
+"name": "Charan R",
+"uni": "Iit madras",
+"job": "Quant",
+"sup": [
+"Best singer (Oorum Blood)"
+],
+"song": {
+"title": "Summer Uptown",
+"artist": "jasontheween",
+"url": ""
+},
+"msg": "Love y'all",
+"mem": "",
+"talent": "Didn’t share one",
+"sleep": "7 hrs",
+"sleepN": 7
+},
+{
+"name": "Deepak Bharathi",
+"uni": "IIT Kanpur",
+"job": "Molecular Biologist",
+"sup": [],
+"song": {
+"title": "Udhungada Sangu (From \"Velai Illa Pattadhaari\")",
+"artist": "Anirudh Ravichander, Dhanush",
+"url": ""
+},
+"msg": "good luck",
+"mem": "",
+"talent": "Didn’t share one",
+"sleep": "Under 4 hrs",
+"sleepN": 3
+},
+{
+"name": "Dharshan",
+"uni": "Facebook University",
+"job": "Workin at a wendy's drive thru",
+"sup": [],
+"song": {
+"title": "Numb",
+"artist": "Linkin Park",
+"url": ""
+},
+"msg": "keep sleepin lad",
+"mem": "",
+"talent": "12th in India in GeoGuessr",
+"sleep": "6 hrs",
+"sleepN": 6
+},
+{
+"name": "Dharshini Baskaran",
+"uni": "IIT MADRAS",
+"job": "Teacher!!!",
+"sup": [
+"Peak overthinker"
+],
+"song": {
+"title": "Munbe Vaa",
+"artist": "Naresh Iyer, Shreya Ghoshal, Vaali",
+"url": ""
+},
+"msg": "Shine Bright as YOU are ✨️",
+"mem": "Pot Luck",
+"talent": "Overthinking!",
+"sleep": "5 hrs",
+"sleepN": 5
+},
+{
+"name": "Dheeraj A (aka TAO)",
+"uni": "CERN",
+"job": "\"If you can steal an idea from someone's mind, why can't you plant one there instead?\"",
+"sup": [
+"The annoying one ×2",
+"Possibly starts another pandemic",
+"Most likely to start a karate dojo",
+"Korean actor"
+],
+"song": {
+"title": "Hell’s Comin’ with Me",
+"artist": "Poor Man’s Poison",
+"url": ""
+},
+"msg": "Oii May the force be with you :)",
+"mem": "Put a knife in smn's throat (It was pretty fun)",
+"talent": "I am good at skateboarding",
+"sleep": "Under 4 hrs",
+"sleepN": 3
+},
+{
+"name": "Divyam Shah",
+"uni": "IITM",
+"job": "I'd want to be happy",
+"sup": [
+"Very rad"
+],
+"song": {
+"title": "There Is a Light That Never Goes Out - 2011 Remaster",
+"artist": "The Smiths",
+"url": ""
+},
+"msg": "Jee can walk off to the sidelines, live a little y'all",
+"mem": "",
+"talent": "-",
+"sleep": "6 hrs",
+"sleepN": 6
+},
+{
+"name": "Duvaraga shree ayyappan",
+"uni": "Stanley Medical College",
+"job": "Full-time napper",
+"sup": [],
+"song": {
+"title": "Softcore",
+"artist": "The Neighbourhood",
+"url": ""
+},
+"msg": "\"Cheers to the ones who stayed real\"",
+"mem": "",
+"talent": "Didn’t share one",
+"sleep": "7 hrs",
+"sleepN": 7
+},
+{
+"name": "E.Yuvaraj",
+"uni": "NUS",
+"job": "Pilot",
+"sup": [],
+"song": {
+"title": "Faded",
+"artist": "Alan Walker",
+"url": ""
+},
+"msg": "Every battle is won BEFORE it is fought.",
+"mem": "",
+"talent": "Didn’t share one",
+"sleep": "6 hrs",
+"sleepN": 6
+},
+{
+"name": "G. V. Sanjaya Ramanan",
+"uni": "CHENNAI INSTITUTE OF TECHNOLOGY",
+"job": "A Employer in a German Automobile Company",
+"sup": [
+"Best duo in class in all formats (with Aathreya)"
+],
+"song": {
+"title": "I Took A Pill In Ibiza - Seeb Remix",
+"artist": "Mike Posner, Seeb",
+"url": ""
+},
+"msg": "Once in a life time to sit with your lads!!! just enjoy",
+"mem": "The diwali decoration when we were on 10th grade and A crucial football house match win 2025-26 competition",
+"talent": "beatbox, mimicry and act like teacher(s)",
+"sleep": "5 hrs",
+"sleepN": 5
+},
+{
+"name": "Gautham Mohan",
+"uni": "JIPMER",
+"job": "Sitting idle at home",
+"sup": [],
+"song": {
+"title": "Way Down We Go",
+"artist": "KALEO",
+"url": ""
+},
+"msg": "Miss u gng 😔",
+"mem": "",
+"talent": "Its kinda sus but i have a girl voice",
+"sleep": "Over 8 hrs",
+"sleepN": 9
+},
+{
+"name": "Gautham muthumanikandan",
+"uni": "iit madras",
+"job": "rocket scientist",
+"sup": [
+"Most likely to get arrested"
+],
+"song": {
+"title": "Ethir Neechal",
+"artist": "Anirudh Ravichander, Yo Yo Honey Singh",
+"url": ""
+},
+"msg": "its been a pleasure",
+"mem": "a lot",
+"talent": "Didn’t share one",
+"sleep": "Under 4 hrs",
+"sleepN": 3
+},
+{
+"name": "Gautham Saravanan",
+"uni": "JIPMER",
+"job": "Doctor",
+"sup": [],
+"song": {
+"title": "bloody valentine",
+"artist": "mgk",
+"url": ""
+},
+"msg": "Touch Grass",
+"mem": "",
+"talent": "I can do Pullups with 2 fingers in each hand",
+"sleep": "7 hrs",
+"sleepN": 7
+},
+{
+"name": "Goghull",
+"uni": "Naughty America University",
+"job": "Above answer speaks for itself",
+"sup": [
+"Most likely to become the next LeBron James"
+],
+"song": {
+"title": "Banda Kaam Ka",
+"artist": "Chaar Diwaari, Sanjith Hegde",
+"url": ""
+},
+"msg": "To my batch: Thanks for the memories, the laughs, and the trauma from tests. We made it. Now let’s go confuse the real world.",
+"mem": "",
+"talent": "Didn’t share one",
+"sleep": "6 hrs",
+"sleepN": 6
+},
+{
+"name": "Gokul R",
+"uni": "MIT",
+"job": "Food Inspector",
+"sup": [],
+"song": {
+"title": "Ordinary Person (From \"Leo\")",
+"artist": "Anirudh Ravichander, Nikhita Gandhi",
+"url": ""
+},
+"msg": "Bye ig",
+"mem": "",
+"talent": "4 cross 4 Rubiks cube",
+"sleep": "7 hrs",
+"sleepN": 7
+},
+{
+"name": "Gurusaran",
+"uni": "Massachusetts Institute of Technology",
+"job": "Mirror Inspector",
+"sup": [
+"Future dentist"
+],
+"song": {
+"title": "Unknown",
+"artist": "",
+"url": "https://open.spotify.com/track/5rIjBUYv4uBwq9Kjzs42DE?si=qKPj9xc3QRyJbOonNW_DFg"
+},
+"msg": "Suck my fat one!!",
+"mem": "The moments when we all cracked our tabs play Sweety Ludo as a gang, IPL auctions and Sharon Doodle Diaries.",
+"talent": "Gaming Gurusaran",
+"sleep": "6 hrs",
+"sleepN": 6
+},
+{
+"name": "Haarunya Jaishankar",
+"uni": "NTU, Singapore",
+"job": "Vogue Magazine editor in chief",
+"sup": [
+"Leader",
+"Miss perfectionist",
+"Fashion icon ×3",
+"Funniest person",
+"Most likely to ask a bunch of questions for the yearbook"
+],
+"song": {
+"title": "Teenage Dirtbag",
+"artist": "Wheatus",
+"url": ""
+},
+"msg": "When I die, I want the people I did group projects with to lower me into the ground so they can let me down one last time",
+"mem": "",
+"talent": "Didn’t share one",
+"sleep": "6 hrs",
+"sleepN": 6
+},
+{
+"name": "Hansini Babu",
+"uni": "IIT",
+"job": "Engineer",
+"sup": [
+"“Most likely to outlast the moon”",
+"Best smile"
+],
+"song": {
+"title": "Velicha Poove",
+"artist": "Anirudh Ravichander, Shreya Ghoshal",
+"url": ""
+},
+"msg": "\"Aaniya pudunga vena\"",
+"mem": "Annual Day Canteen Food, Fun & Memories\n\n9th August 2025\n\nKalrav 3 wasn't just our Annual Day—it was the day we accidentally made some of our best memories.\n\nIt all started with canteen food, followed by hours of nonstop talking, roasting each other, laughing at the dumbest jokes, and creating inside jokes that made absolutely no sense to anyone else. Somehow, the food wasn't even the highlight—we were.\n\nAfter two years in this school, I finally found my permanent friend group. A gang with exactly zero common sense, unlimited chaos, and enough crackhead energy to keep the whole auditorium entertained. Every one of us was a little mental, a little loud, and somehow that made us the perfect group.\n\nYears from now, I probably won't remember what was on the stage that day. But I'll always remember the people beside me—the laughter, the chaos, the roasting sessions, and the feeling of finally finding my people.\n\nHere's to the gang that turned an ordinary Annual Day into one of the best days of school. ❤️",
+"talent": "Professional People Irritator",
+"sleep": "7 hrs",
+"sleepN": 7
+},
+{
+"name": "Hari Krithick. P",
+"uni": "CERN",
+"job": "Google CEO",
+"sup": [
+"“Ball dribbles another ball.”"
+],
+"song": {
+"title": "After Hours",
+"artist": "The Weeknd",
+"url": ""
+},
+"msg": "\"If I ever run into one of ya'll, just act like we never met\"",
+"mem": "",
+"talent": "Didn’t share one",
+"sleep": "6 hrs",
+"sleepN": 6
+},
+{
+"name": "Harikeshav",
+"uni": "National University of Singapore",
+"job": "Have my owe robotic company",
+"sup": [],
+"song": {
+"title": "One Dance",
+"artist": "Drake, Wizkid, Kyla",
+"url": ""
+},
+"msg": "Bye see again",
+"mem": "",
+"talent": "Didn’t share one",
+"sleep": "4 hrs",
+"sleepN": 4
+},
+{
+"name": "Harish",
+"uni": "SRM UNIVERSITY",
+"job": "Youtuber",
+"sup": [
+"Olympic gold medalist"
+],
+"song": {
+"title": "Velicha Poove",
+"artist": "Anirudh Ravichander, Shreya Ghoshal",
+"url": ""
+},
+"msg": "Once my batch, always my family.",
+"mem": "",
+"talent": "Didn’t share one",
+"sleep": "6 hrs",
+"sleepN": 6
+},
+{
+"name": "Harshini A",
+"uni": "the one that accepts me lol",
+"job": "financially stable :<",
+"sup": [
+"Most likely to brood at a party"
+],
+"song": {
+"title": "Into The Night",
+"artist": "YOASOBI",
+"url": ""
+},
+"msg": "If I ever get famous, I'll be fascinated to learn how close we apparently were.",
+"mem": "",
+"talent": "doing stupid things cuz \"it'll be fine\"",
+"sleep": "4 hrs",
+"sleepN": 4
+},
+{
+"name": "Iniya",
+"uni": "IIT Dolakphur",
+"job": "existing in peace",
+"sup": [
+"Most likely to kill someone by the end of the year"
+],
+"song": {
+"title": "Get You (feat. Kali Uchis)",
+"artist": "Daniel Caesar, Kali Uchis",
+"url": ""
+},
+"msg": "Yall its a trap",
+"mem": "",
+"talent": "Didn’t share one",
+"sleep": "6 hrs",
+"sleepN": 6
+},
+{
+"name": "Isha Sati",
+"uni": "IIT Roorkee",
+"job": "Social Service",
+"sup": [
+"Worst sleep schedule",
+"Best poet"
+],
+"song": {
+"title": "Woh Din",
+"artist": "Pritam, Arijit Singh",
+"url": ""
+},
+"msg": "We entered as strangers, grew together through the chaos, and leave as strong individuals ready to shape their future. Proud to be a part of this batch.",
+"mem": "Got married here.....",
+"talent": "Didn’t share one",
+"sleep": "6 hrs",
+"sleepN": 6
+},
+{
+"name": "Ishani Das",
+"uni": "IIT",
+"job": "Astronaut",
+"sup": [],
+"song": {
+"title": "Night Changes",
+"artist": "One Direction",
+"url": ""
+},
+"msg": "It was nice knowing you all",
+"mem": "",
+"talent": "Didn’t share one",
+"sleep": "5 hrs",
+"sleepN": 5
+},
+{
+"name": "J Vidushi",
+"uni": "Anna University / University of Madras",
+"job": "Archaeologist",
+"sup": [],
+"song": {
+"title": "Unknown",
+"artist": "",
+"url": "https://open.spotify.com/track/6Ro16W3cg8dg7um9aRLWAj?si=9B9rFEUZRoCjNtZlhznKrA&utm_source=copy-link"
+},
+"msg": "Somewhere between lessons, lunch breaks, and last-minute submissions, we found friendships, created memories, and collected stories we'll never outgrow. :) To the chapter that shaped us into who we are... <3 We'll move on to different places and different dreams, but this little chapter will always feel like home. Batch of 2027 forever. :')",
+"mem": "",
+"talent": "1. Remembering birthdays without reminders. 2. Overthinking simple things... professionally",
+"sleep": "6 hrs",
+"sleepN": 6
+},
+{
+"name": "Jagdeep Aravind",
+"uni": "Nothing",
+"job": "Musician",
+"sup": [],
+"song": {
+"title": "A",
+"artist": "",
+"url": ""
+},
+"msg": "The present is the only thing that has no end",
+"mem": "",
+"talent": "Didn’t share one",
+"sleep": "6 hrs",
+"sleepN": 6
+},
+{
+"name": "Janani P.R",
+"uni": "IIT Kharagpur",
+"job": "Cricketer",
+"sup": [
+"Future cricket player",
+"Most likely to win the Women’s Cricket World Cup",
+"An actual witch (does card tricks nobody can figure out)"
+],
+"song": {
+"title": "Phir Se (From \"Dhurandhar The Revenge\")",
+"artist": "Shashwat Sachdev, Arijit Singh",
+"url": ""
+},
+"msg": "Every goodbye makes room for a new adventure",
+"mem": "The kalrav practice sessions",
+"talent": "I'm a magician",
+"sleep": "6 hrs",
+"sleepN": 6
+},
+{
+"name": "Janusha Arunraj",
+"uni": "IIT",
+"job": "Software engineer @ TCS",
+"sup": [
+"The silent hustler"
+],
+"song": {
+"title": "Melliname",
+"artist": "Harish Raghavendra",
+"url": ""
+},
+"msg": "Bye-bye guyss !!!",
+"mem": "",
+"talent": "Eating and sleeping",
+"sleep": "6 hrs",
+"sleepN": 6
+},
+{
+"name": "Jashwanth J",
+"uni": "IITM",
+"job": "Full-Time Hooman to Jerry from \"Tom and Jerry\"",
+"sup": [],
+"song": {
+"title": "MIDDLE OF THE NIGHT",
+"artist": "Elley Duhé",
+"url": ""
+},
+"msg": "Wish it never ended..",
+"mem": "The 11th grade scl trip to punjab was peak, except the roti paneer overload which got me traumatised, the best moments were in the hotel rooms at night - uno, ding dong ditching kids (and strangers, was an accident), midnight ramen. I'd also like to confess that I was one of the kids who kinda roamed the corridors in the middle of the night, who the teachers failed to find. The wait in the airport for the return was heaven, peace and food.\n\nThe 10th grade Diwali and Halloween celebs were also fun, decorating the class with evry1, the potlucks, crazy.\n\n2nd Kalrav was the best annual day, found some pretty cool stuff.\n3rd Kalrav was equally appealing, cuz of the color dress privilege i got which the geeky kids cudnt get.",
+"talent": "Avoiding every tiny social interaction",
+"sleep": "6 hrs",
+"sleepN": 6
+},
+{
+"name": "Jaswanth Adhikesavan",
+"uni": "HARVARD UNIVERSITY",
+"job": "Tech Brand Owner (like Samsung, Apple etc.)",
+"sup": [
+"Robert Downey Reddy",
+"Best wig",
+"Future CEO of a company that doesn’t exist yet"
+],
+"song": {
+"title": "Past Lives",
+"artist": "BØRNS",
+"url": ""
+},
+"msg": "May your journey beyond these walls be free from any hurdles.",
+"mem": "idk prolly sm special day like diwali or pongal celebrations",
+"talent": "I cook really well; in fact, I’ve been to cooking competitions and am pretty sure 95% of ppl don't know about this.",
+"sleep": "6 hrs",
+"sleepN": 6
+},
+{
+"name": "Jenita Lincy J",
+"uni": "(Anywhere with good Wi-Fi and less stress lol.) London School of Economics and Political Science",
+"job": "CEO 😌 (jus wannabe rich.💀)",
+"sup": [
+"Most likely to say “I’ll start tmrww”"
+],
+"song": {
+"title": "u + me = <3",
+"artist": "Olivia Rodrigo",
+"url": ""
+},
+"msg": "Here's to the friends, the fun, the last-minute studying, and the memories we'll laugh about forever. May our attendance be forgotten, our memories never fade, and our futures be brighter than our exam results. Wishing everyone success, happiness, and a life full of amazing adventures!",
+"mem": "Farewell. The farewell decor preparations that became more fun than the farewell itself. We bunked classes, made a mess got scoldings and somehow we made it!!",
+"talent": "Didn’t share one",
+"sleep": "5 hrs",
+"sleepN": 5
+},
+{
+"name": "Jhanani.m",
+"uni": "A university that accepts me",
+"job": "I want a job at Hogwarts",
+"sup": [],
+"song": {
+"title": "Netru Aval Irundhaal",
+"artist": "A.R. Rahman, Chinmayi, Vijay Prakash",
+"url": ""
+},
+"msg": "Bye hope we will meet when we are doing good in future",
+"mem": "",
+"talent": "Can sing",
+"sleep": "6 hrs",
+"sleepN": 6
+},
+{
+"name": "Jhishnu PS",
+"uni": "Massachusetts Institute of Technology (MIT, Boston, USA)",
+"job": "Innovator (CEO of my own Startup)",
+"sup": [
+"The tuffest in the city",
+"Most likely to win a hackathon"
+],
+"song": {
+"title": "Through The Wire",
+"artist": "Kanye West",
+"url": ""
+},
+"msg": "Chase that bag gng, cuz we finna make it ❤‍🩹🙏🙏",
+"mem": "",
+"talent": "I sometimes make app/website layouts for google, and I also contribute to public/open-source projects on the internet.",
+"sleep": "5 hrs",
+"sleepN": 5
+},
+{
+"name": "Jyotsna Elango",
+"uni": "IIT Madras",
+"job": "Professional \"What if?\" researcher",
+"sup": [],
+"song": {
+"title": "clouds",
+"artist": "JVKE",
+"url": ""
+},
+"msg": "Wherever life takes us next, I hope we always remember where it all began.",
+"mem": "",
+"talent": "Didn’t share one",
+"sleep": "6 hrs",
+"sleepN": 6
+},
+{
+"name": "K.B.MITHILESH",
+"uni": "Massachusetts Institute of Technology (MIT USA)",
+"job": "CHAIRMAN/CEO OF MY COMPANY",
+"sup": [
+"Rich kid"
+],
+"song": {
+"title": "Sunflower × Am I Dreaming",
+"artist": "Post Malone, Swae Lee · Metro Boomin, A$AP Rocky",
+"url": ""
+},
+"msg": "All the Best to Y'all, To Be Frank I don't know what to tell, but let me be honest. My parents Settled my Whole life for me already. So my life is settled. I hope that all of u become Well settled in life and Move on as high as possible in life.",
+"mem": "The Best memory that I had with the people in our grade were all the Dances during every single event. I really enjoyed dancing with the people of our Grade. Every Single time when i dance with them it'll be power packed every single time.",
+"talent": "Making every assignment an \"I'll do it tonight\" assignment... and somehow submitting it on time or Accidentally becoming everyone's tech support.",
+"sleep": "7 hrs",
+"sleepN": 7
+},
+{
+"name": "Keerthi vasan",
+"uni": "Jipmer",
+"job": "Cardio vascular surgeon",
+"sup": [
+"Most likely to get all types of diabetes"
+],
+"song": {
+"title": "Ethir Neechal",
+"artist": "Anirudh Ravichander, Yo Yo Honey Singh",
+"url": ""
+},
+"msg": "Thanks for making my last year's of school fun guys",
+"mem": "When we all sat out during biology period and played hand cricket",
+"talent": "Staying pro at any video game I play!",
+"sleep": "6 hrs",
+"sleepN": 6
+},
+{
+"name": "Kishan K",
+"uni": "MIT",
+"job": "Professional bed tester",
+"sup": [
+"Future telecommunications magnate"
+],
+"song": {
+"title": "Memories",
+"artist": "Maroon 5",
+"url": ""
+},
+"msg": "If I could do it all over again, I’d still pick the same people to make all the wrong turns with.",
+"mem": "",
+"talent": "Didn’t share one",
+"sleep": "6 hrs",
+"sleepN": 6
+},
+{
+"name": "Kishore",
+"uni": "NUS",
+"job": "Ceo of google",
+"sup": [
+"Next iShowSpeed",
+"Arrested for his creepiness"
+],
+"song": {
+"title": "Finding Her",
+"artist": "Kushagra, Bharath, Saaheal",
+"url": ""
+},
+"msg": "Don't die",
+"mem": "",
+"talent": "Didn’t share one",
+"sleep": "Under 4 hrs",
+"sleepN": 3
+},
+{
+"name": "LakshmiNarayanan Muthukumar",
+"uni": "IIT",
+"job": "Astronaut",
+"sup": [],
+"song": {
+"title": "Rowdy Baby",
+"artist": "Dhanush, Dhee, Yuvan Shankar Raja",
+"url": ""
+},
+"msg": "I hope this will be a good year for all.",
+"mem": "",
+"talent": "Didn’t share one",
+"sleep": "6 hrs",
+"sleepN": 6
+},
+{
+"name": "Lohith R",
+"uni": "IIT bombay",
+"job": "beggar",
+"sup": [],
+"song": {
+"title": "See You Again (feat. Kali Uchis)",
+"artist": "Tyler, The Creator, Kali Uchis",
+"url": ""
+},
+"msg": "To my batch, thank you for being part of a chapter I'll always carry with me. We came here as strangers, but we're leaving with memories that time can never erase. As we step into new journeys, may we never stop believing in ourselves or in the dreams that brought us this far. I hope that one day, when our paths cross again, we meet not just as classmates, but as people who turned those dreams into reality. Until then, take care, stay humble, and never stop growing. See you somewhere in the future",
+"mem": "",
+"talent": "Didn’t share one",
+"sleep": "5 hrs",
+"sleepN": 5
+},
+{
+"name": "Lokesh Venkatesh",
+"uni": "Caltech",
+"job": "Fruit seller",
+"sup": [
+"Future unemployed"
+],
+"song": {
+"title": "Ma Meilleure Ennemie ft. Coldplay",
+"artist": "Stromae, Pomme, Coldplay, Elyanna",
+"url": ""
+},
+"msg": "Wishing everyone success, good health, and happiness in whatever path you choose.",
+"mem": "My best memory was during the 11th grade school trip when i slept for 3 hours over the course of the whole trip. Me and my roommates either spent the whole night playing uno watching anime or going to other peoples rooms and watching tv with them. But the most fun of them all was during the dj thing when all of us danced for 3 hrs straight",
+"talent": "Can semi dislocate shoulders at will.",
+"sleep": "6 hrs",
+"sleepN": 6
+},
+{
+"name": "M Dinesh Vijay",
+"uni": "Nit",
+"job": "Job",
+"sup": [
+"Chillest person – most likely to be a singer",
+"Future fashion model",
+"Radical",
+"Most likely to act in Vada Chennai 2"
+],
+"song": {
+"title": "Phone Na Hello",
+"artist": "San T, Vangal Pulla Vicky",
+"url": ""
+},
+"msg": "Bye",
+"mem": "In neet section during lunch",
+"talent": "Didn’t share one",
+"sleep": "8 hrs",
+"sleepN": 8
+},
+{
+"name": "M. Navneeth Kumar",
+"uni": "AIIMS Hyderabad",
+"job": "Ecologist",
+"sup": [
+"Most likely to have 67 tabs open unironically"
+],
+"song": {
+"title": "Unknown",
+"artist": "",
+"url": "https://open.spotify.com/track/4dkuAeFWwKrR2YNcoXnBfh?si=a29b5773bd124089"
+},
+"msg": "Wherever you go in life: Stay goofy, stay crazy, learn to enjoy life, and most of all, be kind.",
+"mem": "School trips take the cake; I embarrassed myself in the Delhi airport twice; same way, same spot.",
+"talent": "Spawning out of nowhere with random convenient knowledge and mokka jokes",
+"sleep": "Over 8 hrs",
+"sleepN": 9
+},
+{
+"name": "Makizh Yaazhini",
+"uni": "MIT, USA",
+"job": "CEO of a company",
+"sup": [
+"Most likely to get lost in Chennai"
+],
+"song": {
+"title": "What Makes You Beautiful",
+"artist": "One Direction",
+"url": ""
+},
+"msg": "MISS U....",
+"mem": "Diwali celebration our 11F dance floor.",
+"talent": "Didn’t share one",
+"sleep": "7 hrs",
+"sleepN": 7
+},
+{
+"name": "Manasvini Sridhar",
+"uni": "IIT Madras",
+"job": "ethical hacker/ playback singer",
+"sup": [
+"Sleeps for 3 hours",
+"Worst sleep schedule"
+],
+"song": {
+"title": "Kadhaippoma (From \"Oh My Kadavule\")",
+"artist": "Leon James, Sid Sriram, Ko Sesha",
+"url": ""
+},
+"msg": "ahn vaazthukkal vaazthukkal",
+"mem": "",
+"talent": "Didn’t share one",
+"sleep": "6 hrs",
+"sleepN": 6
+},
+{
+"name": "Monish Vardhan",
+"uni": "Madras Medical College",
+"job": "CEO of avoiding calls",
+"sup": [
+"Funniest person",
+"The irritating king (proper ragebaiter)"
+],
+"song": {
+"title": "The Rose - Instrumental",
+"artist": "Anirudh Ravichander",
+"url": ""
+},
+"msg": "Confident ah irunga... nallathe neneinga.. nalladhe nadakkum",
+"mem": "",
+"talent": "Memorizing movie dialogues",
+"sleep": "8 hrs",
+"sleepN": 8
+},
+{
+"name": "Monith Vihaan Kovi",
+"uni": "Vit chennai",
+"job": "F1 combustion engineer",
+"sup": [],
+"song": {
+"title": "Mystery Lady",
+"artist": "Masego, Don Toliver",
+"url": ""
+},
+"msg": "Mustaaaaaaarrrrrddd",
+"mem": "",
+"talent": "I can bench 80kg",
+"sleep": "8 hrs",
+"sleepN": 8
+},
+{
+"name": "Mugilan Bala",
+"uni": "IISER/IISC/IIT",
+"job": "Director/Stand up Comedian/Scientist",
+"sup": [],
+"song": {
+"title": "I Want It That Way",
+"artist": "Backstreet Boys",
+"url": ""
+},
+"msg": "Eat Sleep Repeat",
+"mem": "Farewell Dance (Banger of a performance given we had only 2 hrs to prepare - W MNT) & North India Trip - What happened in Delhi stays in Delhi",
+"talent": "\"Professional\" Bird Photography, Snake Handling & Insane reaction time (taught F1 drivers btw)",
+"sleep": "7 hrs",
+"sleepN": 7
+},
+{
+"name": "Mythraa H",
+"uni": "Indian Institute of Technology-Madras",
+"job": "Future CEO of NETFLIX(Hopefully)",
+"sup": [
+"Foodie",
+"Most likely to open a restaurant just to eat there",
+"Professional muncher"
+],
+"song": {
+"title": "Rindu Semalam",
+"artist": "Titi Kamal",
+"url": ""
+},
+"msg": "Well... Class 12 is over, and somehow we all survived. 😂 Thanks for the notes, the cheating strategies that mostly failed, the random laughs, and the unforgettable memories. You guys were annoying, dramatic, and absolutely impossible... but I wouldn't trade this group for anything. I hope life gives each of you everything you deserve (don't worry, I mean the good things 😌). See you all at random reunions or weddings. Until then, don't forget me... because I'm definitely not remembering all the embarrassing things you guys did. ❤️",
+"mem": "The lunch-break confusion questions from Gautam, Navaneeth, and Vinochan, the endless teasing about being the **\"Ship of the Year,\"** fun badminton and volleyball games with my boys' gang, and the laughter-filled evening stay-back classes with funny filtered photos are memories I'll always cherish. Being the only girl staying back till 6:30 p.m. with a gang full of guys made Class 12 even more unforgettable.Hope i never loose them.",
+"talent": "Nobody knows that I was a boxer, fencer. I can sleep in the speed of light(3×10^8) anywhere at anytime. I can make anyone happy at anytime. I also have the power to make a serious class funny by doing idiotic things such as making funny noise, wantedly dropping water bottle, eating in class, pretend to walk out of class without teacher's permission and suddeny sharp the pencil,asking silly doubts,etc.",
+"sleep": "Under 4 hrs",
+"sleepN": 3
+},
+{
+"name": "Nakul Mahendhiran",
+"uni": "MIT",
+"job": "Researcher",
+"sup": [
+"Secret genius"
+],
+"song": {
+"title": "Unknown",
+"artist": "",
+"url": "https://open.spotify.com/track/6qqrTXSdwiJaq8SO0X2lSe?si=f9adbca90f394c22"
+},
+"msg": "Live long and prosper!",
+"mem": "The best memory I had with people in or grade is when we prepared and presented the farewell for the last year's batch.",
+"talent": "Didn’t share one",
+"sleep": "8 hrs",
+"sleepN": 8
+},
+{
+"name": "Navaneeth Satish Kumar",
+"uni": "IIT Kanpur",
+"job": "Pilot",
+"sup": [],
+"song": {
+"title": "What a Karavaad (From \"Velai Illa Pattadhaari\")",
+"artist": "Anirudh Ravichander, Dhanush",
+"url": ""
+},
+"msg": "The only thing we topped was the noise level",
+"mem": "",
+"talent": "Didn’t share one",
+"sleep": "4 hrs",
+"sleepN": 4
+},
+{
+"name": "Nikhilan A",
+"uni": "IIT Bombay",
+"job": "Robotics Engineer (with AI)",
+"sup": [],
+"song": {
+"title": "Po Nee Po - The Pain of Love",
+"artist": "Anirudh Ravichander, Mohit Chauhan",
+"url": ""
+},
+"msg": "Different paths, same ambition. Keep growing, keep fighting, and never let ordinary become your destination. See you at the top.",
+"mem": "The moments I’m going to miss the most are the little things that made school unforgettable — the endless laughs with my bros, the random jokes and roasting everyone around us , bunking classes and going for games and those random two-hour “washroom breaks” just to escape class and all the crazy memories we created together. I’ll miss spending time with Akshu, holding hands.\nI’ll miss the conversations with my close friends, the time we spent together, and the fun we had playing Dumb Charades, UNO, and Mafia. I’ll miss pretending to study in class while actually creating memories that I’ll never forget. These small, silly moments are the ones that made school special and made me come to school.",
+"talent": "Buttering someone up",
+"sleep": "6 hrs",
+"sleepN": 6
+},
+{
+"name": "Nipun Krishna PM",
+"uni": "IIT Madras",
+"job": "Pilot",
+"sup": [],
+"song": {
+"title": "Gangnam Style (강남스타일)",
+"artist": "PSY",
+"url": ""
+},
+"msg": "No Regrets",
+"mem": "",
+"talent": "Didn’t share one",
+"sleep": "6 hrs",
+"sleepN": 6
+},
+{
+"name": "Nithilan K",
+"uni": "IIT Dolakhpur",
+"job": "i wanna be a Bus Driver cuz i can jus hab fun ig",
+"sup": [
+"Future Lewis Hamilton"
+],
+"song": {
+"title": "I Thought I Saw Your Face Today",
+"artist": "She & Him",
+"url": ""
+},
+"msg": "im more goated",
+"mem": "bunking all class periods nd joinin other grade games period nd having fun. ppl snitchin on each other every time Nijanthan sir pulls up for haircut checking",
+"talent": "I can mimic certain teachers exactly: I play da mirudhangam(yes is an instrument)",
+"sleep": "6 hrs",
+"sleepN": 6
+},
+{
+"name": "Nitin. S",
+"uni": "IIT",
+"job": "An interesting one",
+"sup": [],
+"song": {
+"title": "Jai Jai Shivshankar (From \"War\")",
+"artist": "Vishal Dadlani, Benny Dayal",
+"url": ""
+},
+"msg": "Have a wonderful and an amazing life my buddies..Keep exploring wherever u go...Good luck😇😇",
+"mem": "One of the best memories I had in our grade was the annual day practice, enjoying every single moment of it when each of us practiced the steps entirely opposite of what was taught (boys) .. The other one was the trip to Punjab and delhi..",
+"talent": "Forgetting things😜😜",
+"sleep": "6 hrs",
+"sleepN": 6
+},
+{
+"name": "Padmanabhan R",
+"uni": "Any University with good placement",
+"job": "Getting paid for existing",
+"sup": [],
+"song": {
+"title": "fortnite battle pass",
+"artist": "Leonz",
+"url": ""
+},
+"msg": "Stay weird",
+"mem": "Last-bench commentary during every class",
+"talent": "Didn’t share one",
+"sleep": "5 hrs",
+"sleepN": 5
+},
+{
+"name": "Pranav Kishore RL",
+"uni": "IIT MADRAS",
+"job": "Founder & Managing Director of a Multinational Conglomerate.",
+"sup": [
+"Future Elon Musk",
+"Z-Axis"
+],
+"song": {
+"title": "Oorum Blood - From \"Dude\"",
+"artist": "Sai Abhyankkar, Paal Dabba, Bhumi",
+"url": ""
+},
+"msg": "Always Chill and Be a Proton :)",
+"mem": "",
+"talent": "Can resolve in any technical problem in minutes",
+"sleep": "5 hrs",
+"sleepN": 5
+},
+{
+"name": "Pratyush Singh",
+"uni": "IISC Bangalore(UG), ETH Zurich(PG)",
+"job": "IM CURING CANCER, trust.(microbiologist)",
+"sup": [],
+"song": {
+"title": "Infinity",
+"artist": "Jaymes Young",
+"url": ""
+},
+"msg": "I dont have an attitude, im just shy(ask my exes)",
+"mem": "The day we all got caught ordering KFC at 3:00AM, guess what, ONE OF OUR FRIENDS WAS SHIRTLESS WHEN THE TEACHERS WALKED IN TO SCOLD US, we did eat the chicken though.",
+"talent": "I can identify whose hoodie it is by smell, ask my class.",
+"sleep": "6 hrs",
+"sleepN": 6
+},
+{
+"name": "R Akash Adhithyan",
+"uni": "IITm",
+"job": "Aerospace engineer",
+"sup": [
+"Chungus"
+],
+"song": {
+"title": "Don’t Start Now",
+"artist": "Dua Lipa",
+"url": ""
+},
+"msg": "I am mercury man stay hard",
+"mem": "Water fight in rest room , pk two days missing , z axis story , Harish the happy , tarun the goat , Ashwin the bodhai baba , akash lc the physics goat , pk got 1st mark in maths in advance module 5 paper 2 , tarun 1st mitt phy Harish gravitation chaptest , Tejas and dirty their love story , adi and gym Harish cricket match for tell and Kai house captain of 2025 to 2026 not selecting my friends tarun and ash , anish and me cold war and mercury( my crush) best part of life , shripathi foot ball in crocket and Farid and Ashwin, Harish crying , adi and tarun bff , pk and ketone love story , gokul and chess , gokul and harry love story etcc formula drill",
+"talent": "Nut cracker , manipulation or acting",
+"sleep": "7 hrs",
+"sleepN": 7
+},
+{
+"name": "R. A. Lohith",
+"uni": "MIT BOSTON",
+"job": "President of INDIA",
+"sup": [],
+"song": {
+"title": "Paathira Kaalam",
+"artist": "Tribemama Marykali",
+"url": ""
+},
+"msg": "Not sure when we'll cross paths again, but thanks for all the incredible memories and absolute chaos. Varata mame!! Signing off - R.A. LOHITH",
+"mem": "I had many fun memories during my bus journey playing with friends and mocking each other. The 1 hr travel made me enjoy so much that it turned into an unforgettable cherishing everlasting memory which i would never forget",
+"talent": "sleeping with my eyes half open",
+"sleep": "6 hrs",
+"sleepN": 6
+},
+{
+"name": "Raghav S",
+"uni": "IISC or MIT or Harvard",
+"job": "Opening a Tea Shop in Mars.",
+"sup": [],
+"song": {
+"title": "Like a Prayer - Choir Version From “Deadpool & Wolverine”",
+"artist": "I’ll Take You There Choir",
+"url": ""
+},
+"msg": "Thank you for being with me when I needed it the most.",
+"mem": "Farewell Of Last Year",
+"talent": "Can chug 5 cups of coffee at a time and mastered the art of procrastination.",
+"sleep": "7 hrs",
+"sleepN": 7
+},
+{
+"name": "Rahul KS",
+"uni": "Monsters University",
+"job": "Mike Wazowski",
+"sup": [],
+"song": {
+"title": "Deportito",
+"artist": "Rucka Rucka Ali",
+"url": ""
+},
+"msg": "Winter is coming",
+"mem": "",
+"talent": "I can read my own mind",
+"sleep": "6 hrs",
+"sleepN": 6
+},
+{
+"name": "rakshitha",
+"uni": "UNSW",
+"job": "Entrepreneur",
+"sup": [
+"Most likely to die by doing something stupid"
+],
+"song": {
+"title": "I Want It That Way",
+"artist": "Backstreet Boys",
+"url": ""
+},
+"msg": "We survived exams, deadlines, questionable rules, and double plaits. Honestly, that's an achievement. See you all on the other side! ✌️",
+"mem": "The Amritsar trip - DJ night!!",
+"talent": "Didn’t share one",
+"sleep": "5 hrs",
+"sleepN": 5
+},
+{
+"name": "Reshmi.D",
+"uni": "IIM Ahmedabad",
+"job": "The rich single aunt of the family",
+"sup": [],
+"song": {
+"title": "Ilahi",
+"artist": "Pritam, Arijit Singh",
+"url": ""
+},
+"msg": "Well... we survived. 😭 Good luck to everyone for whatever comes next. Hope life treats you well, and may all your hard work pay off. Take care!",
+"mem": "",
+"talent": "Didn’t share one",
+"sleep": "7 hrs",
+"sleepN": 7
+},
+{
+"name": "Rohan S",
+"uni": "Hogwarts",
+"job": "Professional Critic/Feedback Giver",
+"sup": [
+"Networking ninja"
+],
+"song": {
+"title": "Aasa Kooda / Alaakaa Loova",
+"artist": "Sai Abhyankkar",
+"url": ""
+},
+"msg": "\"Now this is not the end. It is not even the beginning of the end. But it is, perhaps, the end of the beginning\"",
+"mem": "farewell dance'25-26- a spotlight on hidden talents, bonded us/potluck(2025)-food is the way to the heart",
+"talent": "juggling (can juggle 3/4 items given)/spice tolerance that scares myself/on-spot dancing(adapt tunes)/chess",
+"sleep": "7 hrs",
+"sleepN": 7
+},
+{
+"name": "Rohith kumar",
+"uni": "MMC",
+"job": "Some kinda doctor",
+"sup": [
+"Most likely to show up on the news",
+"Most likely to end up in jail"
+],
+"song": {
+"title": "Night Changes",
+"artist": "One Direction",
+"url": ""
+},
+"msg": "\"Forgive me, I won't remember half of you.\"",
+"mem": "",
+"talent": "Didn’t share one",
+"sleep": "Over 8 hrs",
+"sleepN": 9
+},
+{
+"name": "S V Vishal Kruthik",
+"uni": "Massachusetts Institute of Technology",
+"job": "Prime Minister",
+"sup": [],
+"song": {
+"title": "Hayyoda (From \"Jawan\")",
+"artist": "Anirudh Ravichander, Priya Mali",
+"url": ""
+},
+"msg": "All The Best!!",
+"mem": "",
+"talent": "Didn’t share one",
+"sleep": "6 hrs",
+"sleepN": 6
+},
+{
+"name": "S. Farid Ars",
+"uni": "IISC Bangalore",
+"job": "Teacher at fgs",
+"sup": [
+"Most likely to get involved in a crime"
+],
+"song": {
+"title": "Stronger",
+"artist": "Kanye West",
+"url": ""
+},
+"msg": "if rcb can go back to back, you can achieve your goals, lock in twin",
+"mem": "",
+"talent": "Didn’t share one",
+"sleep": "6 hrs",
+"sleepN": 6
+},
+{
+"name": "S.Harish vishwanathan",
+"uni": "IIT MADRAS",
+"job": "CRICKETER +AERONAUTICAL ENGINEERING",
+"sup": [
+"Best English"
+],
+"song": {
+"title": "Pretty Little Baby",
+"artist": "Connie Francis",
+"url": ""
+},
+"msg": "I am Batman.Stay Hard.",
+"mem": "*December 6, One of my most unforgettable school memories was leading my team, Tellus, to victory in an exciting cricket match. I contributed with a strong bowling performance that helped my team take crucial wickets, and when I walked out to bat, hearing everyone chant my name, \"Harish,\" filled me with confidence. I finished the match with a winning six, making the victory even more memorable. The crowd cheered for both my bowling and batting throughout the game. A key moment was running out my friend Mugilan, which helped turn the match in our favor. After the final victory, my friend Aakash lifted me in celebration, making the moment even more special. It was a day filled with teamwork, excitement, and memories that I will always treasure.\n*Water fight with my friends in bathroom\n*Aakash and Anish The Cold war\n*Farid and Ash Best friends\n*PK and Ketone\n*Teja and dirty\n*Harish 18k incident with MNT-induction clas",
+"talent": "Imagination, Cricket",
+"sleep": "8 hrs",
+"sleepN": 8
+},
+{
+"name": "S.karttik",
+"uni": "MIT",
+"job": "Aerospace engineer",
+"sup": [
+"Professional overthinker"
+],
+"song": {
+"title": "Mudhal Nee Mudivum Nee (Title Track)",
+"artist": "Darbuka Siva, Sid Sriram, Thamarai",
+"url": ""
+},
+"msg": "The gang I will miss u guys for sure the fun we had can help us us write a new fun they had",
+"mem": "Our first win against juniors as 12 a where I was able to give a assist to my teammates a wonderful win we had where we pushed out. Limits its extend",
+"talent": "Can remember incidents after years",
+"sleep": "6 hrs",
+"sleepN": 6
+},
+{
+"name": "S.Mukesh",
+"uni": "Streamer University",
+"job": "NBA",
+"sup": [
+"Most likely to go to jail due to his stalking skills"
+],
+"song": {
+"title": "Temporary (feat. Don Toliver)",
+"artist": "6LACK, Don Toliver",
+"url": ""
+},
+"msg": "I was always invisible in school just like the person from ur house who went to get the milk so don't try to find me",
+"mem": "During the trip the 2am KFC was lowkey iconic and no one can forget goghull shaking in his pants",
+"talent": "Didn’t share one",
+"sleep": "6 hrs",
+"sleepN": 6
+},
+{
+"name": "S.Shakthi Saadhana",
+"uni": "AFMC(Armed Force Medical College)",
+"job": "Army doctor",
+"sup": [
+"Professional chalk magnet",
+"Most likely to end up in jail for public nuisance"
+],
+"song": {
+"title": "Natpe Thunai (Title Track) - From \"Natpe Thunai\"",
+"artist": "Hiphop Tamizha, Sanjith Hegde",
+"url": ""
+},
+"msg": "Yall improve",
+"mem": "Farewell prep days",
+"talent": "Imitation of ppl",
+"sleep": "7 hrs",
+"sleepN": 7
+},
+{
+"name": "Sabarish R",
+"uni": "Harvard",
+"job": "Anything that lets me mute people in real life",
+"sup": [
+"The best Mallu ever",
+"Most social anxiety"
+],
+"song": {
+"title": "As Long as You Love Me",
+"artist": "Backstreet Boys",
+"url": ""
+},
+"msg": "Nice to meet you but please never contact me again",
+"mem": "",
+"talent": "Avoiding social interactions",
+"sleep": "Under 4 hrs",
+"sleepN": 3
+},
+{
+"name": "Sachin KS",
+"uni": "Monsters University",
+"job": "James Sullivan",
+"sup": [],
+"song": {
+"title": "All Star",
+"artist": "Smash Mouth",
+"url": ""
+},
+"msg": "Time flies when you are counting down the last seconds to the next period",
+"mem": "Nothin",
+"talent": "Harmonica",
+"sleep": "6 hrs",
+"sleepN": 6
+},
+{
+"name": "Sahana",
+"uni": "AIIMS Delhi",
+"job": "artist x author",
+"sup": [],
+"song": {
+"title": "Bleed",
+"artist": "Connor Kauffman",
+"url": ""
+},
+"msg": "¯\\(ツ)/¯",
+"mem": "FAREWELL PREP",
+"talent": "Didn’t share one",
+"sleep": "6 hrs",
+"sleepN": 6
+},
+{
+"name": "Sai lalith",
+"uni": "AIIMS Rishikesh",
+"job": "Not really sure 😭",
+"sup": [],
+"song": {
+"title": "In My Head",
+"artist": "Juice WRLD",
+"url": ""
+},
+"msg": "Cya pple 💔✌🏼",
+"mem": "",
+"talent": "Didn’t share one",
+"sleep": "6 hrs",
+"sleepN": 6
+},
+{
+"name": "Sairam.S",
+"uni": "MIT",
+"job": "Principal investigator on a flagship particle physics experiment",
+"sup": [],
+"song": {
+"title": "FREAKED OUT",
+"artist": "Fat Papi, prodshushy",
+"url": ""
+},
+"msg": "Keep your face always toward the sunshine—and shadows will fall behind you",
+"mem": "",
+"talent": "Didn’t share one",
+"sleep": "6 hrs",
+"sleepN": 6
+},
+{
+"name": "Samritha",
+"uni": "IIT",
+"job": "solo traveler",
+"sup": [],
+"song": {
+"title": "Manchild",
+"artist": "Sabrina Carpenter",
+"url": ""
+},
+"msg": "Think of high school as a marathon… except the track is uphill, the water is coffee, and the finish line keeps moving.",
+"mem": "",
+"talent": "Didn’t share one",
+"sleep": "6 hrs",
+"sleepN": 6
+},
+{
+"name": "Samuel",
+"uni": "Nit Trichy",
+"job": "OF manager",
+"sup": [],
+"song": {
+"title": "People Watching",
+"artist": "Conan Gray",
+"url": ""
+},
+"msg": "Corny is cool",
+"mem": "",
+"talent": "Didn’t share one",
+"sleep": "5 hrs",
+"sleepN": 5
+},
+{
+"name": "Sangamash Moorthy",
+"uni": "IIT Kanpur",
+"job": "Indigo Pilot",
+"sup": [],
+"song": {
+"title": "Jaan Se Guzarte Hain",
+"artist": "Shashwat Sachdev, Khan Saab",
+"url": ""
+},
+"msg": "\"Do what you love\"",
+"mem": "",
+"talent": "Didn’t share one",
+"sleep": "Under 4 hrs",
+"sleepN": 3
+},
+{
+"name": "Sanjana Rajesh Bhat",
+"uni": "Willy Wonka's Chocolate Factory",
+"job": "Run the chocolate factory",
+"sup": [
+"Judgiest person alive ×2"
+],
+"song": {
+"title": "Long Way To Calabasas",
+"artist": "Don Toliver",
+"url": ""
+},
+"msg": "byebye",
+"mem": "",
+"talent": "Didn’t share one",
+"sleep": "5 hrs",
+"sleepN": 5
+},
+{
+"name": "Sanjay Kumaran . S",
+"uni": "IIT Dholakpur",
+"job": "hacker for the gov",
+"sup": [
+"Most likely to get arrested for doing something stupid",
+"Most likely to accidentally go viral"
+],
+"song": {
+"title": "Watcha Udadha - From \"Parimala and Co\"",
+"artist": "foxn, LRC",
+"url": ""
+},
+"msg": "lets all be connected even after jee",
+"mem": "",
+"talent": "can play any sport",
+"sleep": "6 hrs",
+"sleepN": 6
+},
+{
+"name": "Sanjay prabhakaran",
+"uni": "Iit madras",
+"job": "Formula 1 driver (in my dreams).",
+"sup": [
+"Funniest person",
+"Cook with Comali candidate"
+],
+"song": {
+"title": "Kabira",
+"artist": "Pritam, Tochi Raina, Rekha Bhardwaj",
+"url": ""
+},
+"msg": "We didn't realize we were making memories, we just knew we were having fun. Thank you for everything, batch!",
+"mem": "1.11th school trip-the best moments of my life I enjoyed in fgs. 2. 10th Halloween and diwali celebration and pot lucks-my favorite times in skl",
+"talent": "Freestyle singer and drummer",
+"sleep": "6 hrs",
+"sleepN": 6
+},
+{
+"name": "Sanjeevan",
+"uni": "Aiims",
+"job": "Football player",
+"sup": [
+"To get chased by girls",
+"Funniest person",
+"Three-legged guy"
+],
+"song": {
+"title": "Pallikoodam - The Farewell Song - From \"Natpe Thunai\"",
+"artist": "Hiphop Tamizha, Sanjith Hegde",
+"url": ""
+},
+"msg": "Stay in touch",
+"mem": "Ordering kfc in delhi trip",
+"talent": "Loud and long burp",
+"sleep": "7 hrs",
+"sleepN": 7
+},
+{
+"name": "Saran Ganesh N",
+"uni": "IIT MADRAS",
+"job": "Cricketer/footballer",
+"sup": [],
+"song": {
+"title": "Why This Kolaveri Di? - The Soup of Love",
+"artist": "Anirudh Ravichander, Dhanush",
+"url": ""
+},
+"msg": "Enjoy",
+"mem": "",
+"talent": "Hand cricket",
+"sleep": "8 hrs",
+"sleepN": 8
+},
+{
+"name": "SHANMUGAVARSHINI",
+"uni": "IIT",
+"job": "mechanical engineer",
+"sup": [],
+"song": {
+"title": "Kadhaippoma (From \"Oh My Kadavule\")",
+"artist": "Leon James, Sid Sriram, Ko Sesha",
+"url": ""
+},
+"msg": "make your way successful",
+"mem": "",
+"talent": "Didn’t share one",
+"sleep": "6 hrs",
+"sleepN": 6
+},
+{
+"name": "Shivani Dhinakaran",
+"uni": "IIT Madras",
+"job": "Author",
+"sup": [],
+"song": {
+"title": "Happy - From \"Despicable Me 2\"",
+"artist": "Pharrell Williams",
+"url": ""
+},
+"msg": "Be in touch wherever you are!",
+"mem": "",
+"talent": "Solving Rubik's Cube- My personal best was 57 secs but now I'm quite rusty as that was a few years ago and I also forgot the algorithm :(",
+"sleep": "7 hrs",
+"sleepN": 7
+},
+{
+"name": "Shravan R",
+"uni": "BITS PILANI",
+"job": "Data analyst",
+"sup": [
+"Most likely to confuse Spotify",
+"Most likely to become the best singer in the world"
+],
+"song": {
+"title": "Aaya Sher (From \"The Paradise\") (Telugu)",
+"artist": "Anirudh Ravichander, Jangi Reddy",
+"url": ""
+},
+"msg": "Let us me in a higher platform.",
+"mem": "",
+"talent": "Didn’t share one",
+"sleep": "8 hrs",
+"sleepN": 8
+},
+{
+"name": "Shripathi.S.S",
+"uni": "Massachusetts Institute of Technology (MIT)",
+"job": "Musician",
+"sup": [],
+"song": {
+"title": "fragment",
+"artist": "slxughter",
+"url": ""
+},
+"msg": "The grass isnt always greener on the other side",
+"mem": "Tarun: 497GOAT\nAshwin: BODHAI GAGA\nAkash: WITCH LAUGH\nPK: Z-Axis & Ketone\nHarish: ABD 1 DAY AURA\nAdhitya: PC GOAT\nTejas: Dirty Love Story\nMugilan: Reaction Time (t=0)\nVyasa: Organic GOAT\nLC: Kalaimaamani",
+"talent": "Manipulation",
+"sleep": "7 hrs",
+"sleepN": 7
+},
+{
+"name": "Snikitha S",
+"uni": "Bologna University",
+"job": "Dermatologist",
+"sup": [
+"Most likely to spend more time planning than doing"
+],
+"song": {
+"title": "Young Dumb & Broke",
+"artist": "Khalid",
+"url": ""
+},
+"msg": "From the stressful exams to the random laughs, every moment has become a part of my journey. We may all be taking different paths after this, but I’ll always be grateful that we were in the same batch.",
+"mem": "",
+"talent": "Stalking,Drawing,Photographing,Dancing.",
+"sleep": "7 hrs",
+"sleepN": 7
+},
+{
+"name": "Srethika",
+"uni": "The Institute of Unnecessarily deep rabbit holes",
+"job": "Anywhere they’ll pay me to ask “why”",
+"sup": [
+"Most likely to accidentally write a thesis"
+],
+"song": {
+"title": "Riptide",
+"artist": "Vance Joy",
+"url": ""
+},
+"msg": "See you all in a random airport a decade from now - Catch you in the sequel",
+"mem": "",
+"talent": "Answering back with a question to the question the teacher asked",
+"sleep": "6 hrs",
+"sleepN": 6
+},
+{
+"name": "Sri Varshika Karthik",
+"uni": "NLSIU Bangalore",
+"job": "Criminal Lawyer",
+"sup": [],
+"song": {
+"title": "The Nights",
+"artist": "Avicii",
+"url": ""
+},
+"msg": "To the people who stayed genuine—you made this place worth remembering.",
+"mem": "",
+"talent": "Didn’t share one",
+"sleep": "6 hrs",
+"sleepN": 6
+},
+{
+"name": "SriVarshini.M",
+"uni": "IIT Bombay",
+"job": "Professional panda hugger",
+"sup": [],
+"song": {
+"title": "Maate Vinadhuga",
+"artist": "Jakes Bejoy, Sid Sriram",
+"url": ""
+},
+"msg": "You are stronger and wiser than you think. Only you can know your true potential.",
+"mem": "",
+"talent": "Didn’t share one",
+"sleep": "7 hrs",
+"sleepN": 7
+},
+{
+"name": "Sujitha",
+"uni": "Reyansh College of Hotel Management",
+"job": "Entrepreneur",
+"sup": [],
+"song": {
+"title": "Champagne",
+"artist": "Rohansh & Abeer, AKASA",
+"url": ""
+},
+"msg": "Per aspera ad astra.To all the fun, chaos, and drama, Cheers!",
+"mem": "",
+"talent": "Didn’t share one",
+"sleep": "5 hrs",
+"sleepN": 5
+},
+{
+"name": "Supratik Roy",
+"uni": "MIT, USA",
+"job": "Samosa and sweet shop",
+"sup": [
+"The best person to annoy"
+],
+"song": {
+"title": "Par Ab Jo Aayegi Tu",
+"artist": "AUR",
+"url": ""
+},
+"msg": "Red Bull gives you Wiiings",
+"mem": "",
+"talent": "I can control both of my eyebrows independently and move them however I want.",
+"sleep": "7 hrs",
+"sleepN": 7
+},
+{
+"name": "Syed Yusuf Waris",
+"uni": "IIT Madras",
+"job": "Pilot(I love aeroplanes tho I'm colourblind)",
+"sup": [],
+"song": {
+"title": "Shut up My Moms Calling",
+"artist": "Hotel Ugly",
+"url": ""
+},
+"msg": "Y'all were chill asl",
+"mem": "",
+"talent": "Didn’t share one",
+"sleep": "5 hrs",
+"sleepN": 5
+},
+{
+"name": "T.Dharshan",
+"uni": "MIT",
+"job": "Cricketer",
+"sup": [
+"Most likely to make a Guinness record for youngest “pullingo boomer”"
+],
+"song": {
+"title": "ICEBOY",
+"artist": "Asal Kolaar, SHIV PAUL",
+"url": ""
+},
+"msg": "Class dismissed, forever.",
+"mem": "The best memory I have with our grade has to be farewell day. That day was a whirlwind of joy, laughter, and spontaneous fun—we danced with our friends, laughed until our stomachs hurt, and created moments that felt truly magical. Even though I have shared countless years with my cousins, nothing compares to the exhilaration and freedom I experienced during that farewell. We did things we never imagined doing, embraced every silly adventure, and made memories that will stay etched in my heart forever. It was a day of pure celebration, of breaking monotony, and of cherishing the bonds we had built—one of those rare afternoons that transform into lifelong recollections.",
+"talent": "Didn’t share one",
+"sleep": "6 hrs",
+"sleepN": 6
+},
+{
+"name": "Tarun Adit Muthuvel",
+"uni": "IIT Madras",
+"job": "Cricketer",
+"sup": [
+"GOAT ×4",
+"Goated boi",
+"Most goated person"
+],
+"song": {
+"title": "Sirukki Vaasam",
+"artist": "Santhosh Narayanan",
+"url": ""
+},
+"msg": "\"End of an era. Wouldn't have made it through without you guys. Keep in touch!\"",
+"mem": "Water fights in restroom",
+"talent": "Ragebaiting people",
+"sleep": "6 hrs",
+"sleepN": 6
+},
+{
+"name": "Tarun B.S",
+"uni": "Iit madras",
+"job": "Google",
+"sup": [],
+"song": {
+"title": "Naanga Naalu Peru - From \"Karuppu\"",
+"artist": "Sai Abhyankkar, Silambarasan TR",
+"url": ""
+},
+"msg": "Adios amigos",
+"mem": "Every day is a good memory with gang can't choose one but if I have to choose one I would say that time where we sent anirudh to palav sir pranking him to meet him when he didn't call anirudh",
+"talent": "Ching chong smthh",
+"sleep": "Over 8 hrs",
+"sleepN": 9
+},
+{
+"name": "Tejas",
+"uni": "iit d",
+"job": "Window licker",
+"sup": [
+"Future Messi"
+],
+"song": {
+"title": "Delilah (pull me out of this)",
+"artist": "Fred again.., Delilah Montagu",
+"url": ""
+},
+"msg": "ggwp",
+"mem": "",
+"talent": "Didn’t share one",
+"sleep": "6 hrs",
+"sleepN": 6
+},
+{
+"name": "Tithiksha",
+"uni": "nit trichy",
+"job": "ANY JOBT ATP HONESTLY",
+"sup": [
+"Brainrot peak"
+],
+"song": {
+"title": "I TRUST YOUR CHOICE",
+"artist": "",
+"url": ""
+},
+"msg": "batch 67 ftw",
+"mem": "",
+"talent": "Didn’t share one",
+"sleep": "Over 8 hrs",
+"sleepN": 9
+},
+{
+"name": "V.D.Badrinath",
+"uni": "iit madras",
+"job": "technician",
+"sup": [],
+"song": {
+"title": "Thunder",
+"artist": "Imagine Dragons",
+"url": ""
+},
+"msg": "work hard",
+"mem": "",
+"talent": "Didn’t share one",
+"sleep": "6 hrs",
+"sleepN": 6
+},
+{
+"name": "V.J.Shri Harshini",
+"uni": "IIT Madras",
+"job": "Spy",
+"sup": [
+"Most likely to survive a zombie apocalypse"
+],
+"song": {
+"title": "Ilamai Thirumbudhe - From \"Petta\"",
+"artist": "Anirudh Ravichander, Dhanush",
+"url": ""
+},
+"msg": "Guys for these last four years we have made ourselves laugh over silly things, copied during our exams, ate our lunch together, cracked jokes, ate snacks during classes and the part is we were rebellious about everything. My last message is i will never be able to experience this phase in any part of my life. Thank u for everything, for all the experience and unforgettable memories. Love u and miss u guys. Best of luck. We have to sail the sea by ourselves in spite of everything.",
+"mem": "",
+"talent": "I can build complex circuits and robots. I write poetry in tamil.",
+"sleep": "6 hrs",
+"sleepN": 6
+},
+{
+"name": "Vaishali. K",
+"uni": "i don't even have a plan",
+"job": "Forensics ig.",
+"sup": [
+"Most likely to become a professional boxer"
+],
+"song": {
+"title": "Girls Will Be Girls",
+"artist": "ITZY",
+"url": ""
+},
+"msg": "Congrats",
+"mem": "",
+"talent": "Didn’t share one",
+"sleep": "6 hrs",
+"sleepN": 6
+},
+{
+"name": "Vennela Ponduru",
+"uni": "BITS PILANI",
+"job": "Pilot",
+"sup": [],
+"song": {
+"title": "Young Dumb & Broke",
+"artist": "Khalid",
+"url": ""
+},
+"msg": "We survived guysss !!!",
+"mem": "",
+"talent": "Didn’t share one",
+"sleep": "7 hrs",
+"sleepN": 7
+},
+{
+"name": "Vikirthan MS",
+"uni": "IITM [Does it really matter]",
+"job": "IDK [wud love to become a pro footballer {If I'd been born somewhere else, maybe football would've been a real possibility}]",
+"sup": [
+"Secretly evil",
+"Future Messi ×3",
+"Closest to Messi",
+"Most likely to forgive you after you accidentally break their laptop"
+],
+"song": {
+"title": "Beanie",
+"artist": "Chezile",
+"url": ""
+},
+"msg": "I love u 3000",
+"mem": "confidential",
+"talent": "nil",
+"sleep": "5 hrs",
+"sleepN": 5
+},
+{
+"name": "Vinisha",
+"uni": "IIT Madras",
+"job": "CEO",
+"sup": [
+"The singer"
+],
+"song": {
+"title": "LIMBO",
+"artist": "keshi",
+"url": ""
+},
+"msg": "Peace out! It’s been an unforgettable journey.",
+"mem": "",
+"talent": "Sleeping for hours on end and still feeling tierd!",
+"sleep": "5 hrs",
+"sleepN": 5
+},
+{
+"name": "Vinochan.P.B",
+"uni": "Indian Institute of Technology - Madras",
+"job": "Mathemagician",
+"sup": [
+"Most likely to be the ultimate all-rounder"
+],
+"song": {
+"title": "Dernière danse",
+"artist": "Indila",
+"url": ""
+},
+"msg": "From unknown students to unforgettable memories, this isn't the end but the beginning of a new journey. Make the world remember your name and show who you are!",
+"mem": "The best memories, I guess, weren't planned. It was just random convos, fun during Pot luck, every games period and lunch breaks, sitting and laughing together, enjoying every moment at school. And when I look back, these are the happy memories that flood my mind, made special by my close friends here!",
+"talent": "A professional Yapper, Maths enthusiast, knowledge collector, and a Black Belt Karateka.",
+"sleep": "5 hrs",
+"sleepN": 5
+},
+{
+"name": "Vishrudh S",
+"uni": "IISc Bangalore",
+"job": "Cosmologist and Astrophysicist",
+"sup": [],
+"song": {
+"title": "Memories",
+"artist": "Maroon 5",
+"url": ""
+},
+"msg": "We're all leaving with different dreams, we won't remember every class or every exam, we remember how we made them feel. never stop being the reason someone smiles.",
+"mem": "I don't think my best memory is just one day.\nIt's every random laugh, every blurry selfie, every joke that made the classroom feel alive.\nSome memories happened so quietly that we didn't realize how special they were.\nNow they're the ones I'll miss the most.\nThank you for being part of a chapter I'll always look back on with a smile.\nNo matter where life takes us, I hope we never lose this part of ourselves.\nYou made it feel like home.",
+"talent": "Notebook spinning. I can do it forever",
+"sleep": "5 hrs",
+"sleepN": 5
+},
+{
+"name": "Vyasa Achar",
+"uni": "IIT Madras",
+"job": "Panda caretaker",
+"sup": [],
+"song": {
+"title": "Trendsetter",
+"artist": "Connor Price, Haviah Mighty",
+"url": ""
+},
+"msg": "Be you",
+"mem": "",
+"talent": "Im a sprinter",
+"sleep": "6 hrs",
+"sleepN": 6
+},
+{
+"name": "Yashika Gupta",
+"uni": "IIST",
+"job": "Professional sleeper",
+"sup": [],
+"song": {
+"title": "Memories",
+"artist": "Maroon 5",
+"url": ""
+},
+"msg": "We survived the syllabus. If we can do that, we can survive anything.",
+"mem": "",
+"talent": "I can shake my ears",
+"sleep": "6 hrs",
+"sleepN": 6
+},
+{
+"name": "Yavish",
+"uni": "IITM",
+"job": "Moto Vlogger",
+"sup": [],
+"song": {
+"title": "Woodland",
+"artist": "The Paper Kites",
+"url": ""
+},
+"msg": "peace out guys :) form Your friendly neighbourhood Fish.",
+"mem": "",
+"talent": "Didn’t share one",
+"sleep": "5 hrs",
+"sleepN": 5
+},
+{
+"name": "Yoga Vignesh V",
+"uni": "Iit dholakpur",
+"job": "Astronaut",
+"sup": [
+"Most likely to be yelling during games period",
+"Most likely to become a politician"
+],
+"song": {
+"title": "Loser",
+"artist": "Tame Impala",
+"url": ""
+},
+"msg": "Years from now, we may forget our marks, but we'll never forget the people who made those years worth remembering. Stay happy, stay humble, and keep chasing your dreams. See you again , everyone.",
+"mem": "",
+"talent": "I can make my voice go as deep as Arjun Das and as high as MJ",
+"sleep": "7 hrs",
+"sleepN": 7
+},
+{
+"name": "Yudit",
+"uni": "National University of singapore",
+"job": "CEO of Bayerische Motoren Werke",
+"sup": [],
+"song": {
+"title": "Fairytale",
+"artist": "Alexander Rybak",
+"url": ""
+},
+"msg": "You’ve learned so much, and now it’s time to unlearn how to silence your giggles in class!",
+"mem": "",
+"talent": "Didn’t share one",
+"sleep": "7 hrs",
+"sleepN": 7
+},
+{
+"name": "Yugandhar Ramesh",
+"uni": "TUM",
+"job": "Anything related to cars.",
+"sup": [
+"Most likely to leave India first"
+],
+"song": {
+"title": "Closer",
+"artist": "The Chainsmokers, Halsey",
+"url": ""
+},
+"msg": "You guys have caused no troubles to me and have made my high school life pretty normal with no issues.",
+"mem": "",
+"talent": "Didn’t share one",
+"sleep": "6 hrs",
+"sleepN": 6
+},
+{
+"name": "Yuvan Prabhu",
+"uni": "Massachusetts institute of technology",
+"job": "Gamer",
+"sup": [],
+"song": {
+"title": "Thangamey",
+"artist": "Anirudh Ravichander, Vignesh Shivan",
+"url": ""
+},
+"msg": "Good luck",
+"mem": "The best memory I had was with my friends",
+"talent": "Didn’t share one",
+"sleep": "7 hrs",
+"sleepN": 7
+},
+{
+"name": "Akhilan Siva Anandan",
+"sup": [
+"Roaster"
+]
+},
+{
+"name": "Kamana P",
+"sup": [
+"Most likely to forget… everything"
+]
+},
+{
+"name": "Keshav Vardhan M"
+},
+{
+"name": "Manish Vadivelan"
+},
+{
+"name": "Purnima Ponnada"
+},
+{
+"name": "Sakthi Sundar S"
+},
+{
+"name": "Sathya S"
+},
+{
+"name": "Shwetha K"
+},
+{
+"name": "Stuthi Aithal"
+},
+{
+"name": "Thamizhini V"
+},
+{
+"name": "Thanish Saravanan"
+},
+{
+"name": "Thanishwaran R"
+},
+{
+"name": "Sakthi Varzhini G",
+"sup": [
+"Certified yapper"
+]
+},
+{
+"name": "Aditya Bhalachandra Kakade"
+},
+{
+"name": "Anirudh Ragav"
+}
+];
+const TOTAL = 155;
+/* ================================================ */
+
+const ph = i => ({name:'Unknown', uni:'Unknown', job:'Unknown', sup:[], song:{title:'Unknown',artist:'',url:''}, msg:'Unknown', mem:'Unknown', talent:'Unknown', sleep:'Unknown', sleepN:0});
+const list = Array.from({length:TOTAL},(_,i)=>({...ph(i),...(STUDENTS[i]||{})}));
+const nk=s=>s.name.toLowerCase().replace(/[^a-z]/g,'');list.sort((a,b)=>nk(a)<nk(b)?-1:1);
+const slugs=[];list.forEach(s=>{let b=s.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')||'student',u=b,n=2;while(slugs.includes(u)||u==='stats')u=b+'-'+n++;slugs.push(u)});
+/* ---------- Netlify 2027 star constellation ---------- */
+const DIGITS={
+  2:{d:'M18 78C18 30 56 8 100 8C150 8 182 40 182 84C182 130 150 160 112 194L20 292L186 292'},
+  0:{d:'M100 8C160 8 184 70 184 150C184 230 160 292 100 292C40 292 16 230 16 150C16 70 40 8 100 8Z',closed:true},
+  7:{d:'M16 8L186 8L84 292'}
+};
+const skySvg=document.getElementById('skySvg'),skyBox=document.getElementById('sky'),skyName=document.getElementById('skyName');
+const narrow=matchMedia('(max-width:640px)');let skyPoints=[],skyW=1,hotStar=-1,skyFound=null;
+function drawSky(){
+ const spots=narrow.matches?[[0,0],[240,0],[0,350],[240,350]]:[[0,0],[250,0],[500,0],[750,0]];
+ const [w,h]=narrow.matches?[480,690]:[990,340];skyW=w;skySvg.setAttribute('viewBox',`-20 -20 ${w} ${h}`);
+ const paths=['2','0','2','7'].map(n=>{const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',DIGITS[n].d);return{p,len:p.getTotalLength(),closed:DIGITS[n].closed}});
+ const total=paths.reduce((a,x)=>a+x.len,0),r=rng(2027);skyPoints=[];let done=0,lines='',stars='';
+ paths.forEach(({p,len,closed},d)=>{const from=Math.round(done/total*list.length);done+=len;const n=Math.round(done/total*list.length)-from,line=[];for(let j=0;j<n;j++){const at=p.getPointAtLength(len*(closed?j/n:j/Math.max(1,n-1)));const x=spots[d][0]+at.x+(r()-.5)*9,y=spots[d][1]+at.y+(r()-.5)*9;skyPoints.push([x,y]);line.push(`${x.toFixed(1)},${y.toFixed(1)}`)}if(closed&&line.length)line.push(line[0]);lines+=`<polyline points="${line.join(' ')}"/>`});
+ skyPoints.forEach(([x,y],i)=>{const z=27+r()*13;stars+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(r()*50-25).toFixed(0)})"><use href="#netlify-star" x="${(-z/2).toFixed(1)}" y="${(-z/2).toFixed(1)}" width="${z.toFixed(1)}" height="${z.toFixed(1)}" style="--d:${i*8}ms"/></g>`});
+ skySvg.innerHTML=`<g class="lines">${lines}</g><g class="stars">${stars}</g>`;hotStar=-1;skyName.classList.remove('on');markSky();
+}
+function nearestSky(e){const b=skySvg.getBoundingClientRect(),k=skyW/b.width,x=(e.clientX-b.left)*k-20,y=(e.clientY-b.top)*k-20;let best=-1,min=900;skyPoints.forEach(([px,py],i)=>{const d=(px-x)**2+(py-y)**2;if(d<min){min=d;best=i}});return best}
+function setHotSky(i){if(i===hotStar)return;const stars=skySvg.lastElementChild.children;if(hotStar>=0&&stars[hotStar])stars[hotStar].classList.remove('hot');hotStar=i;skySvg.style.cursor=i<0?'':'pointer';skyName.classList.toggle('on',i>=0);if(i<0)return;stars[i].classList.add('hot');skyName.textContent=list[i].name;const k=skySvg.getBoundingClientRect().width/skyW,half=skyName.offsetWidth/2,x=Math.max(half,Math.min(skyBox.clientWidth-half,(skyPoints[i][0]+20)*k));skyName.style.transform=`translate(${x-half}px,${(skyPoints[i][1]+20)*k-52}px)`}
+function markSky(){if(!skySvg.lastElementChild)return;skySvg.classList.toggle('searching',!!skyFound);[...skySvg.lastElementChild.children].forEach((g,i)=>g.classList.toggle('hit',!!skyFound&&skyFound.has(i)))}
+skySvg.addEventListener('pointermove',e=>setHotSky(nearestSky(e)));skySvg.addEventListener('pointerleave',()=>setHotSky(-1));skySvg.addEventListener('click',e=>{const i=nearestSky(e);if(i>=0)location.hash=slugs[i]});narrow.addEventListener('change',drawSky);drawSky();
+
+
+function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+
+function star(i){
+  const r=rng(i*7919+13), pick=a=>a[Math.floor(r()*a.length)];
+  const col='#fde0c2';
+  const n=5, ratio=.533, rot=.077, ro=22, ri=ro*ratio;
+  const pts=k=>Array.from({length:2*n},(_,j)=>{const a=-Math.PI/2+j*Math.PI/n+rot,d=(j%2?ri:ro)*k;return (50+d*Math.cos(a)).toFixed(1)+','+(50+d*Math.sin(a)).toFixed(1)}).join(' ');
+  return `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="url(#halo)"/><circle cx="50" cy="50" r="24" fill="${col}" opacity=".6" filter="url(#soft)"/><polygon points="${pts(1)}" fill="${col}" stroke="${col}" stroke-width="6" stroke-linejoin="round" filter="url(#soft2)"/><polygon points="${pts(.5)}" fill="#fff" opacity=".9" filter="url(#soft)"/></svg>`;
+}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const grid=document.getElementById('grid');
+grid.innerHTML=list.map((s,i)=>`<button class="cell" data-i="${i}" data-n="${esc(s.name.toLowerCase())}" style="--d:${-((i*37)%40)/10}s;--t:${(2.6+(i%5)*.45).toFixed(2)}s">${s.sup&&s.sup.length?`<span class="tip">${s.sup.slice(0,3).map(x=>esc(x)).join(' · ')}${s.sup.length>3?` +${s.sup.length-3}`:''}</span>`:''}${star(i)}<span>${esc(s.name)}</span></button>`).join('');
+
+document.getElementById('q').addEventListener('input',e=>{
+  const v=e.target.value.trim().toLowerCase();skyFound=v?new Set(list.flatMap((student,i)=>student.name.toLowerCase().includes(v)?[i]:[])):null;markSky();let n=0;
+  grid.querySelectorAll('.cell').forEach(c=>{const ok=c.dataset.n.includes(v);c.style.display=ok?'':'none';if(ok)n++});
+  document.getElementById('none').style.display=n?'none':'block';
+});
+
+const ov=document.getElementById('ov'),detail=document.getElementById('detail');let lastBtn=null,curI=0;
+const envelope=(label,text)=>`<div class="env"><button type="button" aria-expanded="false"><div class="shell"><div class="body"></div><div class="flap"></div><div class="seal">♥</div><div class="tag">${label}</div></div></button><div class="ltxt" hidden>${esc(text)}</div></div>`;
+function openProfile(i,btn){
+  const s=list[i];curI=i;if(btn)lastBtn=btn;chime();
+  const h=Math.max(0,Math.min(12,Math.round(s.sleepN||0)));
+  const colors=['#f5c04a','#e9964f','#7fb3d5','#c9a0dc','#e57373','#81c784'];
+  detail.innerHTML=`<div class="top">${star(i)}<div><h2>${esc(s.name)}</h2>${s.sup.length?`<div class="chips"><b>${s.sup.length} superlative${s.sup.length===1?'':'s'}</b></div>`:''}</div></div>
+  ${s.sup.length?`<div class="sups"><small>Superlatives</small><ul>${s.sup.map(x=>`<li>${esc(x).replace(/ ×(\d+)$/,' <b class="cn">×$1</b>')}</li>`).join('')}</ul></div>`:''}
+  <div class="mid"><div class="facts">
+    <div class="fact"><small>Dream university</small><div>${esc(s.uni)}</div></div>
+    <div class="fact"><small>Dream job</small><div>${esc(s.job)}</div></div>
+    <div class="fact sleep"><small>Hours of sleep</small><div>${esc(s.sleep)}</div><div class="moons" aria-hidden="true">${'☾'.repeat(h)||'–'}</div></div>
+    <div class="fact"><small>Hidden talent</small><div>${esc(s.talent)}</div></div>
+  </div>
+    <div class="song"><button class="vinyl" aria-label="Pause or play the spinning record"><i>${esc((s.song.artist||'♪').split(/[,·]/)[0].trim().slice(0,10))}</i></button><strong>${esc(s.song.title)}</strong><em>${s.song.artist?esc(s.song.artist)+'<br>':''}${s.song.url?`<a href="${esc(s.song.url)}" target="_blank" rel="noopener">Open link</a>`:''}</em></div>
+  </div>
+${(s.mem||s.msg)?`<div class="row">${s.mem?envelope('Best memory',s.mem):''}${s.msg?envelope('Message',s.msg):''}</div>`:''}${orbit(i)}`;
+  ov.classList.add('on');ov.scrollTop=0;document.body.style.overflow='hidden';document.getElementById('x').focus();
+}
+function closeProfile(){ov.classList.remove('on','stats');if(location.hash)location.hash='';document.body.style.overflow='';if(lastBtn)lastBtn.focus()}
+grid.addEventListener('click',e=>{const c=e.target.closest('.cell');if(c){lastBtn=c;location.hash=slugs[+c.dataset.i]}});
+detail.addEventListener('click',e=>{
+  const v=e.target.closest('.vinyl');if(v){v.classList.toggle('p');return}
+  const b=e.target.closest('.env button');if(b)openLetter(b);
+});
+document.getElementById('x').onclick=closeProfile;
+ov.addEventListener('click',e=>{if(e.target===ov)closeProfile()});
+const lt=document.getElementById('lt'),sheet=lt.firstElementChild;let curEnv=null;
+function openLetter(b){
+  const env=b.parentElement;curEnv=env;env.classList.add('open');b.setAttribute('aria-expanded','true');
+  document.getElementById('lh').textContent=env.querySelector('.tag').textContent;
+  document.getElementById('lb').textContent=env.querySelector('.ltxt').textContent;
+  const r=env.querySelector('.shell').getBoundingClientRect(),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  setTimeout(()=>{
+    lt.classList.add('on');document.getElementById('lb').scrollTop=0;
+    const t=sheet.getBoundingClientRect(),dx=r.left+r.width/2-(t.left+t.width/2),dy=r.top+r.height/3-(t.top+t.height/2);
+    sheet.animate([{transform:`translate(${dx}px,${dy}px) scale(.18)`,opacity:0},{transform:'none',opacity:1}],{duration:still?1:600,easing:'cubic-bezier(.2,.8,.2,1)'});
+    document.getElementById('lc').focus();
+  },still?0:420);
+}
+function closeLetter(){
+  lt.classList.remove('on');
+  if(curEnv){curEnv.classList.remove('open');const b=curEnv.querySelector('button');b.setAttribute('aria-expanded','false');b.focus();curEnv=null}
+}
+document.getElementById('lc').onclick=closeLetter;
+lt.addEventListener('click',e=>{if(e.target===lt)closeLetter()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){lt.classList.contains('on')?closeLetter():closeProfile()}});
+/* checkerboard that warps around the pointer */
+const cv=document.getElementById('bg'),cx=cv.getContext('2d'),S=64,P={x:-999,y:-999,tx:-999,ty:-999,k:0,on:0};
+let W,H,sh=null,nx=4000;
+function size(){const d=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0)}
+size();addEventListener('resize',size);
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+addEventListener('pointermove',e=>{P.tx=e.clientX;P.ty=e.clientY;if(!P.on){P.x=P.tx;P.y=P.ty}P.on=1});
+['pointerleave','pointercancel','pointerup'].forEach(t=>document.addEventListener(t,e=>{if(t!=='pointerup'||e.pointerType==='touch')P.on=0}));
+function frame(t){
+  P.x+=(P.tx-P.x)*.14;P.y+=(P.ty-P.y)*.14;P.k+=(P.on-P.k)*.08;
+  const cols=Math.ceil(W/S)+2,rows=Math.ceil(H/S)+2,pts=[],amp=still?0:3;
+  for(let j=0;j<=rows;j++)for(let i=0;i<=cols;i++){
+    let x=i*S-S,y=j*S-S;
+    x+=Math.sin(y*.011+t*.0006)*amp;y+=Math.cos(x*.011+t*.0005)*amp;
+    let dx=x-P.x,dy=y-P.y;const f=Math.exp(-(dx*dx+dy*dy)/(2*160*160))*P.k,a=f*.55,c=Math.cos(a),s=Math.sin(a);
+    const rx=dx*c-dy*s,ry=dx*s+dy*c;
+    pts.push([P.x+rx*(1-f*.3),P.y+ry*(1-f*.3)]);
+  }
+  cx.fillStyle='#8a7260';cx.fillRect(0,0,W,H);cx.fillStyle=cx.strokeStyle='#32081479'.slice(0,7);cx.lineWidth=.8;
+  for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
+    if((i+j)&1)continue;
+    const a=pts[j*(cols+1)+i],b=pts[j*(cols+1)+i+1],c=pts[(j+1)*(cols+1)+i+1],d=pts[(j+1)*(cols+1)+i];
+    cx.beginPath();cx.moveTo(a[0],a[1]);cx.lineTo(b[0],b[1]);cx.lineTo(c[0],c[1]);cx.lineTo(d[0],d[1]);cx.closePath();cx.fill();cx.stroke();
+  }
+  if(!still){
+    if(!sh&&t>nx){sh={x:Math.random()*W*.7,y:Math.random()*H*.4,l:1};nx=t+7000+Math.random()*9000}
+    if(sh){sh.x+=11;sh.y+=5;sh.l-=.014;const g=cx.createLinearGradient(sh.x-90,sh.y-41,sh.x,sh.y);g.addColorStop(0,'rgba(255,241,207,0)');g.addColorStop(1,`rgba(255,241,207,${Math.max(sh.l,0)})`);cx.strokeStyle=g;cx.lineWidth=2.2;cx.lineCap='round';cx.beginPath();cx.moveTo(sh.x-90,sh.y-41);cx.lineTo(sh.x,sh.y);cx.stroke();if(sh.l<=0)sh=null}
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+/* letter bar, sound, stats, routing */
+const az=document.getElementById('az'),seen={};
+list.forEach((s,i)=>{const L=s.name[0].toUpperCase();if(!seen[L]){seen[L]=1;grid.children[i].id='L-'+L}});
+az.innerHTML=Object.keys(seen).map(L=>`<button data-l="${L}">${L}</button>`).join('');
+az.onclick=e=>{const b=e.target.closest('button');if(b)document.getElementById('L-'+b.dataset.l).scrollIntoView({behavior:'smooth',block:'center'})};
+
+let AC=null,amb=null,snd=false;const sb=document.getElementById('snd');
+function sound(on){snd=on;sb.textContent=on?'♪ Sound on':'♪ Sound off';
+  if(on){AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume();
+    if(!amb){amb=AC.createGain();amb.gain.value=0;amb.connect(AC.destination);
+      [220,329.63,415.3,554.37].forEach((f,k)=>{const o=AC.createOscillator(),g=AC.createGain(),l=AC.createOscillator(),lg=AC.createGain();o.frequency.value=f;g.gain.value=.03;l.frequency.value=.07+k*.03;lg.gain.value=.02;l.connect(lg);lg.connect(g.gain);o.connect(g);g.connect(amb);o.start();l.start()})}
+    amb.gain.linearRampToValueAtTime(1,AC.currentTime+2)}
+  else if(amb)amb.gain.linearRampToValueAtTime(0,AC.currentTime+.6)}
+function chime(){if(!snd||!AC)return;const N=[523.25,587.33,659.25,783.99,880],o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;o.frequency.value=N[Math.random()*5|0];g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.12,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+1.4);o.connect(g);g.connect(AC.destination);o.start();o.stop(t+1.5)}
+sb.onclick=()=>sound(!snd);
+
+function showStats(){
+  const real=list.filter(s=>s.sleepN>0),avg=(real.reduce((a,s)=>a+s.sleepN,0)/(real.length||1)).toFixed(1),owls=real.filter(s=>s.sleepN<=5).length;
+  const top=(arr,min)=>{const m=new Map();arr.forEach(v=>{const k=v.trim().toLowerCase();if(!k||k==='unknown')return;const e=m.get(k)||[v.trim(),0];e[1]++;m.set(k,e)});return [...m.values()].filter(e=>e[1]>=min).sort((a,b)=>b[1]-a[1]).slice(0,5)};
+  const li=a=>a.length?`<ol>${a.map(([n,c])=>`<li>${esc(n)} <b>${c}</b></li>`).join('')}</ol>`:'<div>No repeats yet</div>';
+  detail.innerHTML=`<h2 style="margin:0 0 6px">Class stats ✦</h2><p style="color:var(--dim);margin:0 0 18px">Worked out from everyone who answered.</p>
+  <div class="facts"><div class="fact"><small>Average sleep</small><div>${avg} hrs</div></div><div class="fact"><small>Slept 5 hrs or less</small><div>${owls} students</div></div></div>
+  <div class="row"><div class="fact"><small>Most-picked songs</small>${li(top(list.map(s=>s.song.title),2))}</div><div class="fact"><small>Most-picked artists</small>${li(top(list.flatMap(s=>(s.song.artist||'').split(/,|·/)),2))}</div></div>
+  <div class="fact" style="margin-top:14px"><small>Dream universities</small>${li(top(list.map(s=>s.uni),2))}</div>`;
+  ov.classList.add('on','stats');ov.scrollTop=0;document.body.style.overflow='hidden';
+}
+
+const SUPERLATIVES_BY_STUDENT = [{"name": "Aathreya", "items": ["Best duo in class in all formats (with Sanjay Ramanan)"]}, {"name": "Aayushi Chirayu Padhiar", "items": ["Most likely to hide a book inside a textbook ×2", "Sunshine partner"]}, {"name": "Abhijay I", "items": ["Biggest sideburns"]}, {"name": "Adithya Parthasarathy", "items": ["Mr. Sigma"]}, {"name": "Aditya", "items": ["Anime encyclopedia", "Most (superficially) stoned"]}, {"name": "Advik Vidhyasagar", "items": ["Most likely to go bald first", "Most idiotic person (“he’s much weirder”)", "Most likely to get beaten up by someone"]}, {"name": "Akash Adhithyan R", "items": ["Chungus"]}, {"name": "Akhilan Siva Anandan", "items": ["Roaster"]}, {"name": "Akshara P", "items": ["Most likely to become a dog parent", "Totally captivating and stunning"]}, {"name": "Anish Sasanapuri", "items": ["Most likely to become a cricketer", "Most likely to gaslight / ragebait", "Most likely to have multiple personalities"]}, {"name": "Archita Gupta", "items": ["Best gossiper duo (with Mythraa H)"]}, {"name": "Arjun Jaiganesh", "items": ["Pani Karadi", "Cutest person"]}, {"name": "A.Srishanmugapriya", "items": ["The good girl"]}, {"name": "Atharv Tankhiwale", "items": ["Most likely to speedrun life"]}, {"name": "Charan R", "items": ["Best singer (Oorum Blood)"]}, {"name": "Dharshini Baskaran", "items": ["Peak overthinker"]}, {"name": "Dheeraj A (aka TAO)", "items": ["The annoying one ×2", "Possibly starts another pandemic", "Most likely to start a karate dojo", "Korean actor"]}, {"name": "Dinesh Vijay M", "items": ["Chillest person – most likely to be a singer", "Future fashion model", "Radical", "Most likely to act in Vada Chennai 2"]}, {"name": "Divyam Shah", "items": ["Very rad"]}, {"name": "Gautham muthumanikandan", "items": ["Most likely to get arrested"]}, {"name": "Goghull", "items": ["Most likely to become the next LeBron James"]}, {"name": "Gurusaran", "items": ["Future dentist"]}, {"name": "G. V. Sanjaya Ramanan", "items": ["Best duo in class in all formats (with Aathreya)"]}, {"name": "Haarunya Jaishankar", "items": ["Leader", "Miss perfectionist", "Fashion icon ×3", "Funniest person", "Most likely to ask a bunch of questions for the yearbook"]}, {"name": "Hansini Babu", "items": ["“Most likely to outlast the moon”", "Best smile"]}, {"name": "Hari Krithick P", "items": ["“Ball dribbles another ball.”"]}, {"name": "Harish", "items": ["Olympic gold medalist"]}, {"name": "Harshini A", "items": ["Most likely to brood at a party"]}, {"name": "Iniya", "items": ["Most likely to kill someone by the end of the year"]}, {"name": "Isha Sati", "items": ["Worst sleep schedule", "Best poet"]}, {"name": "Janani P R", "items": ["Future cricket player", "Most likely to win the Women’s Cricket World Cup", "An actual witch (does card tricks nobody can figure out)"]}, {"name": "Janusha Arunraj", "items": ["The silent hustler"]}, {"name": "Jaswanth Adhikesavan", "items": ["Robert Downey Reddy", "Best wig", "Future CEO of a company that doesn’t exist yet"]}, {"name": "Jenita Lincy J", "items": ["Most likely to say “I’ll start tmrww”"]}, {"name": "Jhishnu PS", "items": ["The tuffest in the city", "Most likely to win a hackathon"]}, {"name": "Kamana P", "items": ["Most likely to forget… everything"]}, {"name": "Karttik S", "items": ["Professional overthinker"]}, {"name": "K.B.MITHILESH", "items": ["Rich kid"]}, {"name": "Keerthi vasan", "items": ["Most likely to get all types of diabetes"]}, {"name": "Kishan K", "items": ["Future telecommunications magnate"]}, {"name": "Kishore", "items": ["Next iShowSpeed", "Arrested for his creepiness"]}, {"name": "Lokesh Venkatesh", "items": ["Future unemployed"]}, {"name": "Makizh Yaazhini", "items": ["Most likely to get lost in Chennai"]}, {"name": "Manasvini Sridhar", "items": ["Sleeps for 3 hours", "Worst sleep schedule"]}, {"name": "Monish Vardhan", "items": ["Funniest person", "The irritating king (proper ragebaiter)"]}, {"name": "Mythraa H", "items": ["Foodie", "Most likely to open a restaurant just to eat there", "Professional muncher"]}, {"name": "Nakul Mahendhiran", "items": ["Secret genius"]}, {"name": "Navneeth Kumar", "items": ["Most likely to have 67 tabs open unironically"]}, {"name": "Nithilan K", "items": ["Future Lewis Hamilton"]}, {"name": "Pranav Kishore RL", "items": ["Future Elon Musk", "Z-Axis"]}, {"name": "rakshitha", "items": ["Most likely to die by doing something stupid"]}, {"name": "Rohan S", "items": ["Networking ninja"]}, {"name": "Rohith Kumar", "items": ["Most likely to show up on the news", "Most likely to end up in jail"]}, {"name": "Sabarish R", "items": ["The best Mallu ever", "Most social anxiety"]}, {"name": "Sakthi Varzhini G", "items": ["Certified yapper"]}, {"name": "Sanjana Rajesh Bhat", "items": ["Judgiest person alive ×2"]}, {"name": "Sanjay Kumaran . S", "items": ["Most likely to get arrested for doing something stupid", "Most likely to accidentally go viral"]}, {"name": "Sanjay prabhakaran", "items": ["Funniest person", "Cook with Comali candidate"]}, {"name": "Sanjeevan", "items": ["To get chased by girls", "Funniest person", "Three-legged guy"]}, {"name": "S. Farid Ars", "items": ["Most likely to get involved in a crime"]}, {"name": "S.Harish vishwanathan", "items": ["Best English"]}, {"name": "Shravan R", "items": ["Most likely to confuse Spotify", "Most likely to become the best singer in the world"]}, {"name": "S.Mukesh", "items": ["Most likely to go to jail due to his stalking skills"]}, {"name": "Snikitha S", "items": ["Most likely to spend more time planning than doing"]}, {"name": "Srethika", "items": ["Most likely to accidentally write a thesis"]}, {"name": "S.Shakthi Saadhana", "items": ["Professional chalk magnet", "Most likely to end up in jail for public nuisance"]}, {"name": "Supratik Roy", "items": ["The best person to annoy"]}, {"name": "Tarun Adit Muthuvel", "items": ["GOAT ×4", "Goated boi", "Most goated person"]}, {"name": "T.Dharshan", "items": ["Most likely to make a Guinness record for youngest “pullingo boomer”"]}, {"name": "Tejas", "items": ["Future Messi"]}, {"name": "Tithiksha", "items": ["Brainrot peak"]}, {"name": "Vaishali. K", "items": ["Most likely to become a professional boxer"]}, {"name": "Vikirthan MS", "items": ["Secretly evil", "Future Messi ×3", "Closest to Messi", "Most likely to forgive you after you accidentally break their laptop"]}, {"name": "Vinisha", "items": ["The singer"]}, {"name": "Vinochan P B", "items": ["Most likely to be the ultimate all-rounder"]}, {"name": "V.J.Shri Harshini", "items": ["Most likely to survive a zombie apocalypse"]}, {"name": "Yoga Vignesh V", "items": ["Most likely to be yelling during games period", "Most likely to become a politician"]}, {"name": "Yugandhar Ramesh", "items": ["Most likely to leave India first"]}];
+const SENIOR_STATISTICS = [{"category": "Prom king", "winners": [["1", "Dinesh Vijay", 45], ["2", "Pratyush", 23], ["3", "Adithya Parathasarathy", 17]]}, {"category": "Prom Queen", "winners": [["1", "Adya Acharya", 30], ["2", "Haarunya Jaishankar", 23], ["3", "Dharshini", 16]]}, {"category": "Most likely to become president", "winners": [["1", "Haarunya Jaishankar", 25], ["2", "Sanjay Kumaran", 17], ["3", "Akash L C", 10]]}, {"category": "Most likely to become a millionaire", "winners": [["1", "Haarunya Jaishankar", 15], ["2", "Pranav Kishore", 10], ["3", "Mithilesh", 8]]}, {"category": "Most like to cry during farewell", "winners": [["1", "Aayushi Padhiar", 30], ["2", "Aarushi Malla", 20], ["3", "Akash Adhithyan", 11]]}, {"category": "Always in the corridor", "winners": [["1", "Akshara", 43], ["2", "Jashwanth J", 22], ["3", "Yuvan", 16]]}, {"category": "Always a big ball of sunshine", "winners": [["1", "Aayushi Padhiar", 12], ["2", "Akash Adhithyan", 9], ["2", "Atharv", 9]]}, {"category": "Most likely to get away with anything", "winners": [["1", "Pratyush", 12], ["2", "Dinesh Vijay", 7], ["3", "Aathreya", 6], ["3", "Adithya Parathasarathy", 6], ["3", "Akash Adhithyan", 6]]}, {"category": "Best person to be stranded on an island with", "winners": [["1", "Harikrithick", 7], ["2", "Dinesh Vijay", 6], ["3", "Farid Ars", 4]]}, {"category": "Best athlete", "winners": [["1", "Yoga Vignesh", 15], ["2", "Sanjay Kumaran", 13], ["3", "Manish", 10]]}, {"category": "Best dancer", "winners": [["1", "Sanjay Kumaran", 29], ["2", "Pratyush", 9], ["2", "Ishani Das", 9]]}, {"category": "Best singer", "winners": [["1", "Jagadeep Aravind", 40], ["2", "Manasvini Sridhar", 19], ["3", "Janani PR", 12]]}, {"category": "Worst music taste", "winners": [["1", "Harish Viswanathan", 13], ["2", "Jaswanth Adhikeshavan", 9], ["3", "Aadhavan Karthik", 7]]}, {"category": "Most stressed", "winners": [["1", "Badrinath VD", 20], ["2", "Aayushi Padhiar", 8], ["2", "Nakul", 8]]}, {"category": "Most artistic", "winners": [["1", "Haarunya Jaishankar", 43], ["2", "Vikirthan", 9], ["3", "Gautham Muthumanikandan", 8]]}, {"category": "Banger fashion sense", "winners": [["1", "Haarunya Jaishankar", 25], ["2", "Nithilan", 11], ["3", "Iniya", 9]]}, {"category": "Most extroverted", "winners": [["1", "Sanjay Kumaran", 38], ["2", "Akash Adhithyan", 16], ["3", "Atharv", 8]]}, {"category": "Most likely to sleep during class", "winners": [["1", "Aditya", 18], ["2", "Sabarish", 17], ["3", "Ashwin S", 14]]}, {"category": "Funniest", "winners": [["1", "Sanjay Prabhakaran", 23], ["2", "Sanjeevan", 15], ["3", "Shravan R", 9]]}];
+
+function superlativeCount(items){
+  return items.reduce((total,item)=>{
+    const m=item.match(/ ×(\d+)$/);
+    return total+(m?Number(m[1]):1);
+  },0);
+}
+const SUPERLATIVE_COUNTS = SUPERLATIVES_BY_STUDENT
+  .map(s=>({name:s.name,count:superlativeCount(s.items)}))
+  .sort((a,b)=>b.count-a.count);
+const TOP_THREE_SUPERLATIVES = SUPERLATIVE_COUNTS.slice(0,3);
+
+const WALL_OF_FAME = [
+  ["Head Boy","Pratyush"],
+  ["Head Girl","Makizh Yazhini"],
+  ["Sports Captain","Sanjay Kumaran"],
+  ["Effie House Captain","Charan"],
+  ["Aria House Captain","Yoga"],
+  ["Tellus House Captain","Sabarish"],
+  ["Kai House Captain","Karttik"]
+];
+
+
+const LAST_MESSAGE_MESSAGES = [{"name":"Pratyush Singh","message":"I dont have an attitude, im just shy(ask my exes)"},{"name":"rakshitha","message":"We survived exams, deadlines, questionable rules, and double plaits. Honestly, that's an achievement. See you all on the other side! ✌️"},{"name":"Srethika","message":"See you all in a random airport a decade from now - Catch you in the sequel"},{"name":"Aayushi","message":"Okay so, I don't know most of you guys, but I do hope I managed to bring just a little bit of happiness to atleast one of you guys with my silly self and uhh, even if I don't know you, I'm gonna miss you guys wayyyyy too much, even if we don't like each other"},{"name":"Nitin. S","message":"Have a wonderful and an adventurous life my buddies"},{"name":"Reshmi.D","message":"Well... we survived. 😭 Good luck to everyone for whatever comes next. Hope life treats you well, and may all your hard work pay off. Take care!"},{"name":"Aarushi Malla","message":"I am gonna miss uu guysss soo much...Honestly met the best people of my lifeee."},{"name":"Gurusaran","message":"Suck my fat one!!"},{"name":"Adya Acharya","message":"ByeByeBye"},{"name":"Arjun Jaiganesh","message":"HALLO"},{"name":"S.karttik","message":"The gang I will miss u guys for sure the fun we had can help us us write a new fun they had"},{"name":"Nitin. S","message":"Have a wonderful and an amazing life my buddies..Keep exploring wherever u go...Good luck😇😇"},{"name":"J Vidushi","message":"Somewhere between lessons, lunch breaks, and last-minute submissions, we found friendships, created memories, and collected stories we'll never outgrow. :) To the chapter that shaped us into who we are... <3 We'll move on to different places and different dreams, but this little chapter will always feel like home. Batch of 2027 forever. :')"},{"name":"Tejas","message":"ggwp"},{"name":"Harikeshav","message":"Bye see again"},{"name":"Abhiprithi S","message":"It's time for us to be who we are."},{"name":"Jhanani.m","message":"Bye hope we will meet when we are doing good in future"},{"name":"Snikitha S","message":"From the stressful exams to the random laughs, every moment has become a part of my journey. We may all be taking different paths after this, but I’ll always be grateful that we were in the same batch."},{"name":"G. V. Sanjaya Ramanan","message":"Once in a life time to sit with your lads!!! just enjoy"},{"name":"Akash L C","message":"A lot of fun and stressful days made up our journey in FGS. Let's together see what our future holds for us."},{"name":"AJ Shruti","message":"we made it."},{"name":"V.J.Shri Harshini","message":"Guys for these last four years we have made ourselves laugh over silly things, copied during our exams, ate our lunch together, cracked jokes, ate snacks during classes and the part is we were rebellious about everything. My last message is i will never be able to experience this phase in any part of my life. Thank u for everything, for all the experience and unforgettable memories. Love u and miss u guys. Best of luck. We have to sail the sea by ourselves in spite of everything."},{"name":"Nakul Mahendhiran","message":"Live long and prosper!"},{"name":"Shravan R","message":"Let us me in a higher platform."},{"name":"Yudit","message":"You’ve learned so much, and now it’s time to unlearn how to silence your giggles in class!"},{"name":"Kishore","message":"Don't die"},{"name":"K.B.MITHILESH","message":"All the Best to Y'all, To Be Frank I don't know what to tell, but let me be honest. My parents Settled my Whole life for me already. So my life is settled. I hope that all of u become Well settled in life and Move on as high as possible in life."},{"name":"Harish","message":"Once my batch, always my family."},{"name":"Sahana","message":"¯\\(ツ)/¯"},{"name":"Anish Sasanapuri","message":"Goodbye all :) !"},{"name":"Padmanabhan R","message":"Stay weird"},{"name":"Monith Vihaan Kovi","message":"Mustaaaaaaarrrrrddd"},{"name":"A.Srishanmugapriya","message":"Esperamos que no sea un adiós, sino un hasta luego."},{"name":"R. A. Lohith","message":"Not sure when we'll cross paths again, but thanks for all the incredible memories and absolute chaos. Varata mame!! Signing off - R.A. LOHITH"},{"name":"Yugandhar Ramesh","message":"You guys have caused no troubles to me and have made my high school life pretty normal with no issues."},{"name":"Yoga Vignesh V","message":"Years from now, we may forget our marks, but we'll never forget the people who made those years worth remembering. Stay happy, stay humble, and keep chasing your dreams. See you again , everyone."},{"name":"Aditya","message":"See yall at the next protest"},{"name":"Sanjeevan","message":"Stay in touch"},{"name":"Rohith kumar","message":"\"Forgive me, I won't remember half of you.\""},{"name":"Yashika Gupta","message":"We survived the syllabus. If we can do that, we can survive anything."},{"name":"S.Mukesh","message":"I was always invisible in school just like the person from ur house who went to get the milk so don't try to find me"},{"name":"Mugilan Bala","message":"Eat Sleep Repeat"},{"name":"Jhishnu PS","message":"Chase that bag gng, cuz we finna make it ❤‍🩹🙏🙏"},{"name":"V.D.Badrinath","message":"work hard"},{"name":"Nithilan K","message":"im more goated"},{"name":"Isha Sati","message":"We entered as strangers, grew together through the chaos, and leave as strong individuals ready to shape their future. Proud to be a part of this batch."},{"name":"Nikhilan A","message":"Different paths, same ambition. Keep growing, keep fighting, and never let ordinary become your destination. See you at the top."},{"name":"Iniya","message":"Yall its a trap"},{"name":"Rohan S","message":"\"Now this is not the end. It is not even the beginning of the end. But it is, perhaps, the end of the beginning\""},{"name":"Vyasa Achar","message":"Be you"},{"name":"Charan R","message":"Love y'all"},{"name":"Saran Ganesh N","message":"Enjoy"},{"name":"Vennela Ponduru","message":"We survived guysss !!!"},{"name":"Lokesh Venkatesh","message":"Wishing everyone success, good health, and happiness in whatever path you choose."},{"name":"Sanjana Rajesh Bhat","message":"byebye"},{"name":"Budi Vijayasree Thej","message":"Just be happy and chill"},{"name":"Goghull","message":"To my batch: Thanks for the memories, the laughs, and the trauma from tests. We made it. Now let’s go confuse the real world."},{"name":"Archita Gupta","message":"Some chapters close, Some begin- cheers to us!"},{"name":"Hari Krithick. P","message":"\"If I ever run into one of ya'll, just act like we never met\""},{"name":"M Dinesh Vijay","message":"Bye"},{"name":"Atharv Tankhiwale","message":"To all who are down after a defeat, do you think losing is proof of weakness? After you've fallen, can you stand up and walk again? If all you do is stay there — that's the real weakness. But if you work through it, there's a moment waiting for you. It all depends on if you have it in you in that moment or not. It doesn't really matter what happens in the future, or if you can top the next exam. The joy you feel beating the marks that once beat you, and when you're able to pull out 120% of your potential, is everything."},{"name":"Ashvath Krishnaraj","message":"You have to believe that you are the best, or else you have to stay home."},{"name":"Vinisha","message":"Peace out! It’s been an unforgettable journey."},{"name":"Gokul R","message":"Bye ig"},{"name":"Janusha Arunraj","message":"Bye-bye guyss !!!"},{"name":"Jyotsna Elango","message":"Wherever life takes us next, I hope we always remember where it all began."},{"name":"Anirudh R","message":"If any of you end up rich and famous, just remember who let you copy their homework"},{"name":"Tarun B.S","message":"Adios amigos"},{"name":"Mythraa H","message":"Well... Class 12 is over, and somehow we all survived. 😂 Thanks for the notes, the cheating strategies that mostly failed, the random laughs, and the unforgettable memories. You guys were annoying, dramatic, and absolutely impossible... but I wouldn't trade this group for anything. I hope life gives each of you everything you deserve (don't worry, I mean the good things 😌). See you all at random reunions or weddings. Until then, don't forget me... because I'm definitely not remembering all the embarrassing things you guys did. ❤️"},{"name":"Sai lalith","message":"Cya pple 💔✌🏼"},{"name":"Tithiksha","message":"batch 67 ftw"},{"name":"Dharshan","message":"keep sleepin lad"},{"name":"Sanjay prabhakaran","message":"We didn't realize we were making memories, we just knew we were having fun. Thank you for everything, batch!"},{"name":"Janani P.R","message":"Every goodbye makes room for a new adventure"},{"name":"S.Harish vishwanathan","message":"I am Batman.Stay Hard."},{"name":"Jaswanth Adhikesavan","message":"May your journey beyond these walls be free from any hurdles."},{"name":"S V Vishal Kruthik","message":"All The Best!!"},{"name":"Jagdeep Aravind","message":"The present is the only thing that has no end"},{"name":"Lohith R","message":"To my batch, thank you for being part of a chapter I'll always carry with me. We came here as strangers, but we're leaving with memories that time can never erase. As we step into new journeys, may we never stop believing in ourselves or in the dreams that brought us this far. I hope that one day, when our paths cross again, we meet not just as classmates, but as people who turned those dreams into reality. Until then, take care, stay humble, and never stop growing. See you somewhere in the future"},{"name":"Harshini A","message":"If I ever get famous, I'll be fascinated to learn how close we apparently were."},{"name":"Pranav Kishore RL","message":"Always Chill and Be a Proton :)"},{"name":"T.Dharshan","message":"Class dismissed, forever."},{"name":"ABHIJAY I","message":"\"Good morning, and in case I don't see ya: Good afternoon, good evening, and good night!\""},{"name":"Ashwin.S","message":"Came to become a nerdy boy working hard for JEE, got great friends, made beautiful memories with them, became a memory that I would remember today, tomorrow and forever in my life. Thanks for this wonderful environment that u guys have provided me"},{"name":"Deepak Bharathi","message":"good luck"},{"name":"Aadhavan","message":"Reunion when???"},{"name":"S.Shakthi Saadhana","message":"Yall improve"},{"name":"Gautham muthumanikandan","message":"its been a pleasure"},{"name":"M. Navneeth Kumar","message":"Wherever you go in life: Stay goofy, stay crazy, learn to enjoy life, and most of all, be kind."},{"name":"Raghav S","message":"Thank you for being with me when I needed it the most."},{"name":"Rahul KS","message":"Winter is coming"},{"name":"Shripathi.S.S","message":"The grass isnt always greener on the other side"},{"name":"Vinochan.P.B","message":"From unknown students to unforgettable memories, this isn't the end but the beginning of a new journey. Make the world remember your name and show who you are!"},{"name":"Bhavana Prabaharan","message":"Here's to the memories we'll never forget and the dreams we'll never stop chasing."},{"name":"LakshmiNarayanan Muthukumar","message":"I hope this will be a good year for all."},{"name":"Nipun Krishna PM","message":"No Regrets"},{"name":"Sabarish R","message":"Nice to meet you but please never contact me again"},{"name":"R Akash Adhithyan","message":"I am mercury man stay hard"},{"name":"Advik Vidhyasagar","message":"SIXX SEVENNNN"},{"name":"Yuvan Prabhu","message":"Good luck"},{"name":"Sangamash Moorthy","message":"\"Do what you love\""},{"name":"Dheeraj A (aka TAO)","message":"Oii May the force be with you :)"},{"name":"Keerthi vasan","message":"Thanks for making my last year's of school fun guys"},{"name":"Tarun Adit Muthuvel","message":"\"End of an era. Wouldn't have made it through without you guys. Keep in touch!\""},{"name":"Navaneeth Satish Kumar","message":"The only thing we topped was the noise level"},{"name":"Yavish","message":"peace out guys :) form Your friendly neighbourhood Fish."},{"name":"Dharshini Baskaran","message":"Shine Bright as YOU are ✨️"},{"name":"Hansini Babu","message":"\"Aaniya pudunga vena\""},{"name":"Sairam.S","message":"Keep your face always toward the sunshine—and shadows will fall behind you"},{"name":"Vaishali. K","message":"Congrats"},{"name":"Vishrudh S","message":"We're all leaving with different dreams, we won't remember every class or every exam, we remember how we made them feel. never stop being the reason someone smiles."},{"name":"E.Yuvaraj","message":"Every battle is won BEFORE it is fought."},{"name":"Akshara P","message":"Bye... for now. 👋"},{"name":"Adithya parthasarathy","message":"Rep over regret mate.........let the jawline talk, WHO IS GONNA CARRY THE BOATS AND THE LOGS"},{"name":"Akshaya Raguraman","message":"It was fun while it lasted"},{"name":"Gautham Mohan","message":"Miss u gng 😔"},{"name":"Ishani Das","message":"It was nice knowing you all"},{"name":"Manasvini Sridhar","message":"ahn vaazthukkal vaazthukkal"},{"name":"Sujitha","message":"Per aspera ad astra.To all the fun, chaos, and drama, Cheers!"},{"name":"Sanjay Kumaran . S","message":"lets all be connected even after jee"},{"name":"SHANMUGAVARSHINI","message":"make your way successful"},{"name":"Aathreya","message":"Only two years here, but I somehow unlocked the full school experience. Thanks for the laughs, the memories, and surviving this journey together. All the best, everyone!!!!"},{"name":"Sachin KS","message":"Time flies when you are counting down the last seconds to the next period"},{"name":"Monish Vardhan","message":"Confident ah irunga... nallathe neneinga.. nalladhe nadakkum"},{"name":"Samritha","message":"Think of high school as a marathon… except the track is uphill, the water is coffee, and the finish line keeps moving."},{"name":"Makizh Yaazhini","message":"MISS U...."},{"name":"Gautham Saravanan","message":"Touch Grass"},{"name":"S. Farid Ars","message":"if rcb can go back to back, you can achieve your goals, lock in twin"},{"name":"Duvaraga shree ayyappan","message":"\"Cheers to the ones who stayed real\""},{"name":"Sri Varshika Karthik","message":"To the people who stayed genuine—you made this place worth remembering."},{"name":"SriVarshini.M","message":"You are stronger and wiser than you think. Only you can know your true potential."},{"name":"Kishan K","message":"If I could do it all over again, I’d still pick the same people to make all the wrong turns with."},{"name":"Samuel","message":"Corny is cool"},{"name":"Supratik Roy","message":"Red Bull gives you Wiiings"},{"name":"Shivani Dhinakaran","message":"Be in touch wherever you are!"},{"name":"Jenita Lincy J","message":"Here's to the friends, the fun, the last-minute studying, and the memories we'll laugh about forever. May our attendance be forgotten, our memories never fade, and our futures be brighter than our exam results. Wishing everyone success, happiness, and a life full of amazing adventures!"},{"name":"Syed Yusuf Waris","message":"Y'all were chill asl"},{"name":"Vikirthan MS","message":"I love u 3000"},{"name":"Jashwanth J","message":"Wish it never ended.."},{"name":"Divyam Shah","message":"Jee can walk off to the sidelines, live a little y'all"},{"name":"Haarunya Jaishankar","message":"When I die, I want the people I did group projects with to lower me into the ground so they can let me down one last time"}];
+function showLastMessages(){
+  detail.innerHTML=`<h2 style="margin:0 0 6px">Last Messages ✉</h2>
+    <p style="color:var(--dim);margin:0 0 8px">One group chat. 141 voices. One last message to the batch.</p>
+    <div class="lm-group-chat">
+      <div class="lm-group-head">
+        <div class="lm-group-avatar">✦</div>
+        <div><h3>Class of 2027</h3><small>141 messages · The batch group chat</small></div>
+        <span class="lm-group-star">✧</span>
+      </div>
+      <div class="lm-group-tools">
+        <input class="lm-search" id="lmSearch" type="search" placeholder="Search a name or message…" aria-label="Search group chat messages">
+        <span id="lmResultCount">141 messages</span>
+      </div>
+      <div class="lm-group-feed" id="lmGroupFeed" aria-live="polite"></div>
+      <div class="lm-foot">✦ A little piece of the Class of 2027 ✦</div>
+    </div>`;
+  const feed=document.getElementById('lmGroupFeed');
+  const search=document.getElementById('lmSearch');
+  const count=document.getElementById('lmResultCount');
+  const initials=name=>name.split(/\s+/).filter(Boolean).slice(0,2).map(x=>x[0]).join('').toUpperCase()||'✦';
+  // Shuffle once per opening, then keep the same shuffled order while filtering.
+  const shuffledMessages=[...LAST_MESSAGE_MESSAGES];
+  for(let i=shuffledMessages.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [shuffledMessages[i],shuffledMessages[j]]=[shuffledMessages[j],shuffledMessages[i]];
+  }
+  function renderMessages(query=''){
+    const q=query.trim().toLowerCase();
+    const matches=shuffledMessages.filter(m=>(m.name+' '+m.message).toLowerCase().includes(q));
+    count.textContent=`${matches.length} ${matches.length===1?'message':'messages'}`;
+    feed.innerHTML=matches.length?matches.map((m,i)=>`<article class="lm-group-message ${i%2===0?'lm-left':'lm-right'}">
+      <div class="lm-group-person">
+        <span class="lm-avatar">${esc(initials(m.name))}</span>
+        <span class="lm-sender">${esc(m.name)}</span>
+      </div>
+      <div class="lm-group-bubble">${esc(m.message)}</div>
+    </article>`).join(''):'<div class="lm-empty">No messages match your search.</div>';
+  }
+  search.addEventListener('input',()=>renderMessages(search.value));
+  renderMessages();
+  ov.classList.add('on','stats');ov.scrollTop=0;document.body.style.overflow='hidden';
+}
+
+function showWallOfFame(){
+
+  const awards=WALL_OF_FAME.map(([award,person],i)=>`
+    <article class="fact stat-category">
+      <small>${['🥇','🥈','🏅','✦','✦','✦','✦'][i]} Award</small>
+      <h3>${esc(award)}</h3>
+      <p style="font-size:1.2rem;font-weight:700;margin:8px 0 0">${esc(person)}</p>
+    </article>`).join('');
+  detail.innerHTML=`<h2 style="margin:0 0 6px">Wall of Fame 🏆</h2>
+    <p style="color:var(--dim);margin:0 0 18px">Celebrating the people who made the Class of 2027 special.</p>
+    <div class="senior-grid">${awards}</div>`;
+  ov.classList.add('on','stats');ov.scrollTop=0;document.body.style.overflow='hidden';
+}
+
+function showWallOfShame(){
+  detail.innerHTML=`<h2 style="margin:0 0 6px">Wall of Shame 🚫</h2>
+    <p style="color:var(--dim);margin:0 0 18px">A little space for the stories we’ll add later…</p>
+    <div class="fact" style="text-align:center;padding:28px 18px">
+      <div style="font-size:2rem;margin-bottom:8px">🌚</div>
+      <h3 style="margin:0 0 8px">Coming soon</h3>
+      <p style="color:var(--dim);margin:0">The content for this section will be added later.</p>
+    </div>`;
+  ov.classList.add('on','stats');ov.scrollTop=0;document.body.style.overflow='hidden';
+}
+
+function showPlaceholderSection(kind){
+  if(kind==='superlatives'){
+    const rows=SUPERLATIVES_BY_STUDENT.map(s=>`<article class="fact super-item" data-search="${esc((s.name+' '+s.items.join(' ')).toLowerCase())}"><h3>${esc(s.name)}</h3><ul>${s.items.map(item=>`<li>${esc(item)}</li>`).join('')}</ul></article>`).join('');
+    detail.innerHTML=`<h2 style="margin:0 0 6px">Superlatives ✧</h2>
+      <div class="fact" style="margin:0 0 14px">
+        <small>🏆 Top 3 · Most superlatives</small>
+        <ol style="margin:10px 0 0;padding-left:24px">
+          ${TOP_THREE_SUPERLATIVES.map((student,i)=>`<li style="padding:5px 0"><strong>${esc(student.name)}</strong><span style="float:right;font-weight:700">${student.count} ${student.count===1?'superlative':'superlatives'}</span></li>`).join('')}
+        </ol>
+      </div>
+      <p style="color:var(--dim);margin:0 0 18px">78 students · sorted A–Z · from the superlatives form</p>
+      <input id="supSearch" type="search" placeholder="Search a student or superlative…" aria-label="Search superlatives" style="width:100%;padding:12px 16px;border-radius:99px;border:1px solid rgba(255,255,255,.25);background:rgba(10,16,48,.55);color:var(--ink);font:inherit;margin-bottom:16px">
+      <div id="supList" class="super-list">${rows}</div>`;
+    const search=document.getElementById('supSearch');
+    search.addEventListener('input',()=>{const q=search.value.trim().toLowerCase();document.querySelectorAll('#supList .super-item').forEach(el=>{el.style.display=el.dataset.search.includes(q)?'block':'none'})});
+  } else {
+    const cards=SENIOR_STATISTICS.map(section=>`<article class="fact stat-category"><h3>${esc(section.category)}</h3><ol>${section.winners.map(([rank,name,votes])=>`<li><span class="rank">${rank=== '1'?'🥇':rank==='2'?'🥈':'🥉'} ${rank}${rank==='1'?'st':rank==='2'?'nd':'rd'}</span><strong>${esc(name)}</strong><b>${votes} votes</b></li>`).join('')}</ol></article>`).join('');
+    detail.innerHTML=`<h2 style="margin:0 0 6px">Senior statistics ★</h2>
+      <p style="color:var(--dim);margin:0 0 18px">Top 3 most voted for each category · 142 seniors voted</p>
+      <div class="senior-grid">${cards}</div>`;
+  }
+  ov.classList.add('on','stats');ov.scrollTop=0;document.body.style.overflow='hidden';
+}
+document.getElementById('stb').onclick=()=>{location.hash='stats'};
+document.getElementById('supb').onclick=()=>{location.hash='superlatives'};
+document.getElementById('senb').onclick=()=>{location.hash='senior-statistics'};
+document.getElementById('wallb').onclick=()=>{location.hash='wall-of-fame'};
+document.getElementById('shameb').onclick=()=>{location.hash='wall-of-shame'};
+document.getElementById('lastb').onclick=()=>{location.hash='last-messages'};
+document.getElementById('boothb').onclick=()=>{location.hash='photobooth'};
+document.getElementById('boothBack').onclick=()=>{location.hash=''};
+
+const go=d=>{location.hash=slugs[(curI+d+list.length)%list.length]};
+document.getElementById('pv').onclick=()=>go(-1);document.getElementById('nx').onclick=()=>go(1);
+document.addEventListener('keydown',e=>{if(!ov.classList.contains('on')||ov.classList.contains('stats')||lt.classList.contains('on'))return;if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)});
+let tx=0,ty=0;
+ov.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+ov.addEventListener('touchend',e=>{if(ov.classList.contains('stats')||lt.classList.contains('on'))return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>70&&Math.abs(dy)<50)go(dx<0?1:-1)},{passive:true});
+
+function route(){
+  lt.classList.remove('on');const h=location.hash.slice(1),i=slugs.indexOf(h);
+  const booth=h==='photobooth';
+  ['header','yearbookConstellation','az','grid','sm','none'].forEach(id=>{const el=document.getElementById(id);if(el)el.hidden=booth});
+  document.getElementById('photoboothPage').hidden=!booth;
+  document.dispatchEvent(new CustomEvent('viewchange',{detail:booth?'photobooth':'home'}));
+  if(booth){ov.classList.remove('on','stats');document.body.style.overflow='';return}
+  if(h==='stats')showStats();
+  else if(h==='superlatives'||h==='senior-statistics')showPlaceholderSection(h);
+  else if(h==='wall-of-fame')showWallOfFame();
+  else if(h==='wall-of-shame')showWallOfShame();
+  else if(h==='last-messages')showLastMessages();
+  else if(i>=0)openProfile(i,grid.children[i]);
+  else{ov.classList.remove('on','stats');document.body.style.overflow=''}
+}
+/* your orbit: students with a similar sky */
+const STOP=new Set('with from that this have want work like job become future most likely will being doing them they their your what just good best very much also'.split(' '));
+const words=t=>new Set((t||'').toLowerCase().replace(/[^a-z ]/g,' ').split(/\s+/).filter(w=>w.length>3&&!STOP.has(w)));
+const nm=t=>(t||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+const unk=t=>!t||/^(Unknown|Didn’t)/.test(t);
+const F=list.map(s=>({uni:unk(s.uni)?'':nm(s.uni),job:words(unk(s.job)?'':s.job),tal:words(unk(s.talent)?'':s.talent),sup:words((s.sup||[]).join(' ')),song:unk(s.song.title)?'':nm(s.song.title),art:new Map((s.song.artist||'').split(/,|·/).map(a=>[nm(a),a.trim()]).filter(a=>a[0])),sl:s.sleepN||0}));
+function match(a,b){const A=F[a],B=F[b],r=[];let sc=0;
+  const same=A.song&&A.song===B.song;
+  if(same){sc+=5;r.push('same song')}
+  const sa=[...A.art.keys()].filter(k=>B.art.has(k));
+  if(sa.length&&!same){sc+=3;r.push('both love '+A.art.get(sa[0]))}
+  if(A.uni&&A.uni===B.uni){sc+=4;r.push('same dream university')}
+  if([...A.job].some(w=>B.job.has(w))){sc+=3;r.push('similar dream job')}
+  if([...A.tal].some(w=>B.tal.has(w))){sc+=2;r.push('talent in common')}
+  if([...A.sup].some(w=>B.sup.has(w))){sc+=1;r.push('similar superlatives')}
+  if(A.sl&&A.sl===B.sl){sc+=1;r.push('same hours of sleep')}
+  return [sc,r]}
+function orbit(i){
+  const m=list.map((_,j)=>{if(j===i)return null;const [sc,r]=match(i,j);return [j,sc,r]}).filter(x=>x&&x[1]>=3).sort((a,b)=>b[1]-a[1]||a[0]-b[0]).slice(0,3);
+  if(!m.length)return '';
+  return `<div class="orbit"><small>Your orbit ✦ students with a similar sky</small><div class="orb">${m.map(([j,,r])=>`<button data-i="${j}">${star(j)}<b>${esc(list[j].name)}</b><span>${esc((r.slice(0,2).join(' · ')).replace(/^./,c=>c.toUpperCase()))}</span></button>`).join('')}</div></div>`}
+detail.addEventListener('click',e=>{const b=e.target.closest('.orb button');if(b)location.hash=slugs[+b.dataset.i]});
+document.getElementById('sm').innerHTML=`<div class="mention"><small>✦ Special mention ✦</small>${star(7)}<h3>Harsha Goud Gundrai</h3><p>The most missed person in the school</p><em>Left our school, never forgotten</em></div><div class="mention"><small>✦ Special mention ✦</small>${star(156)}<h3>Mahalakshmi Ramkumar</h3><p>The most missed person in the school</p><em>Left our school, never forgotten</em></div>`;
+addEventListener('hashchange',route);route();
+</script>
+<script>
+/* Photobooth. Runs entirely in the browser: photos are never sent anywhere.
+   shots[] holds the untouched photos, prints[] the same photos with the film
+   look applied, so changing film after the shoot just redevelops them. */
+(() => {
+const $ = id => document.getElementById(id);
+const screenEl = $('bScreen'), video = $('bVideo'), live = $('bLive'), count = $('bCount'), pose = $('bPose'), flash = $('bFlash');
+const go = $('bGo'), flip = $('bFlip'), pick = $('bPick'), files = $('bFiles'), sayEl = $('bSay'), errEl = $('bErr');
+const stripEl = $('bStrip'), stripCv = $('bCanvas'), save = $('bSave'), share = $('bShare'), hint = $('bHint'), caption = $('bCaption');
+const pips = [...$('bPips').children], retakes = [...stripEl.querySelectorAll('button')];
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const wait = ms => new Promise(r => setTimeout(r, ms));
+
+/* ---------- strip geometry: 2 x 6 inches at 600 dpi ---------- */
+const W = 1200, H = 3600, PX = 80, TOP = 80, PW = 1040, PH = 780, GAP = 40;
+const slotY = i => TOP + i * (PH + GAP);
+
+/* ---------- film looks ---------- */
+const FILMS = {
+  classic: { label: 'Classic booth', dark: [17, 14, 16], light: [252, 249, 243], contrast: 1.34, lift: .02, grain: 17, vig: .46, glow: .26 },
+  sepia:   { label: 'Old sepia',     dark: [40, 20, 12], light: [255, 238, 206], contrast: 1.2,  lift: .03, grain: 15, vig: .5,  glow: .26 },
+  cherry:  { label: 'Cherry',        dark: [58, 6, 24],  light: [255, 230, 216], contrast: 1.28, lift: .03, grain: 14, vig: .4,  glow: .28 },
+  flash:   { label: 'Colour flash',  gain: [1.07, 1, .9], sat: 1.14,             contrast: 1.2,  lift: .02, grain: 11, vig: .5,  glow: .2 }
+};
+for (const f of Object.values(FILMS)) {
+  // Tone curve: lift the midtones like a booth flash, then add contrast.
+  f.curve = Uint8ClampedArray.from({ length: 256 }, (_, i) => {
+    const x = Math.pow(i / 255, .9) + f.lift;
+    return ((x - .5) * f.contrast + .5) * 255;
+  });
+  if (f.dark) f.ramp = [0, 1, 2].map(c => Uint8ClampedArray.from({ length: 256 }, (_, i) => f.dark[c] + (f.light[c] - f.dark[c]) * i / 255));
+}
+
+const NOISE = new Float32Array(65536);
+for (let i = 0; i < NOISE.length; i++) NOISE[i] = Math.random() + Math.random() - 1;
+
+const tiny = document.createElement('canvas'), tinyCtx = tiny.getContext('2d');
+
+function develop(cv, film) {
+  const w = cv.width, h = cv.height, ctx = cv.getContext('2d', { willReadFrequently: true });
+  // Soft glow: a blurred copy screened back over the photo.
+  tiny.width = 48; tiny.height = 36;
+  tinyCtx.drawImage(cv, 0, 0, 48, 36);
+  ctx.save();
+  ctx.globalCompositeOperation = 'screen';
+  ctx.globalAlpha = film.glow;
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(tiny, 0, 0, w, h);
+  ctx.restore();
+
+  const img = ctx.getImageData(0, 0, w, h), d = img.data;
+  const { curve, ramp, grain, vig, gain, sat } = film;
+  const s = w / 560, ox = Math.random() * 256 | 0, oy = Math.random() * 256 | 0;
+  for (let y = 0, p = 0; y < h; y++) {
+    const ny = y / h * 2 - 1, row = (((y / s | 0) + oy) & 255) << 8;
+    for (let x = 0; x < w; x++, p += 4) {
+      const nx = x / w * 2 - 1, r2 = nx * nx + ny * ny;
+      const v = r2 > .4 ? 1 - vig * (r2 - .4) * .62 : 1;
+      const n = NOISE[row | (((x / s | 0) + ox) & 255)] * grain;
+      const r = d[p], g = d[p + 1], b = d[p + 2];
+      // Red-weighted, which is kinder to skin than a straight greyscale.
+      const l = r * .42 + g * .46 + b * .12;
+      if (ramp) {
+        let t = curve[l * v | 0] + n | 0;
+        t = t < 0 ? 0 : t > 255 ? 255 : t;
+        d[p] = ramp[0][t]; d[p + 1] = ramp[1][t]; d[p + 2] = ramp[2][t];
+      } else {
+        for (let c = 0; c < 3; c++) {
+          let t = (l + (d[p + c] - l) * sat) * v * gain[c] | 0;
+          t = t < 0 ? 0 : t > 255 ? 255 : t;
+          d[p + c] = curve[t] + n;
+        }
+      }
+    }
+  }
+  ctx.putImageData(img, 0, 0);
+}
+
+/* Fill the canvas with the source, cropping whatever doesn't fit 4:3. */
+function drawCover(cv, src, sw, sh, mirror, bias = .5) {
+  const ctx = cv.getContext('2d', { willReadFrequently: true }), w = cv.width, h = cv.height;
+  const k = Math.max(w / sw, h / sh), cw = w / k, ch = h / k;
+  ctx.save();
+  if (mirror) { ctx.translate(w, 0); ctx.scale(-1, 1); }
+  ctx.drawImage(src, (sw - cw) / 2, (sh - ch) * bias, cw, ch, 0, 0, w, h);
+  ctx.restore();
+}
+function newPhoto() {
+  const c = document.createElement('canvas');
+  c.width = PW; c.height = PH;
+  return c;
+}
+
+/* ---------- strip papers ---------- */
+const PAPERS = {
+  cream:   { label: 'Cream',   bg: '#f8efdc', ink: '#5c1426', blank: '#e6d8bd' },
+  cherry:  { label: 'Cherry',  bg: '#7d1830', ink: '#fbe9cf', blank: '#64122a' },
+  ink:     { label: 'Black',   bg: '#191315', ink: '#f4ecd8', blank: '#2b2225' },
+  checker: { label: 'Checker', bg: '#f8efdc', ink: '#fbe9cf', blank: '#e6d8bd', check: '#7d1830' }
+};
+
+/* ---------- state ---------- */
+const shots = [null, null, null, null], prints = [null, null, null, null];
+let film = 'classic', paper = 'cream';
+let stream = null, opening = false, shooting = false, facing = 'user', cameras = 0;
+let run = 0, camReq = 0, loop = 0;
+const full = () => shots.every(Boolean);
+const empties = () => [0, 1, 2, 3].filter(i => !shots[i]);
+
+const stripCtx = stripCv.getContext('2d');
+function starPath(ctx, x, y, r) {
+  ctx.beginPath();
+  for (let j = 0; j < 10; j++) {
+    const a = -Math.PI / 2 + j * Math.PI / 5 + .077, k = j % 2 ? r * .53 : r;
+    ctx.lineTo(x + k * Math.cos(a), y + k * Math.sin(a));
+  }
+  ctx.closePath();
+}
+function drawStrip() {
+  const c = stripCtx, p = PAPERS[paper];
+  c.fillStyle = p.bg;
+  c.fillRect(0, 0, W, H);
+  if (p.check) {
+    c.fillStyle = p.check;
+    for (let y = 0; y < H / 40; y++) for (let x = y % 2; x < W / 40; x += 2) c.fillRect(x * 40, y * 40, 40, 40);
+    c.fillRect(0, H - 240, W, 240);
+  }
+  for (let i = 0; i < 4; i++) {
+    const y = slotY(i);
+    if (prints[i]) { c.drawImage(prints[i], PX, y); continue; }
+    c.fillStyle = p.blank;
+    c.fillRect(PX, y, PW, PH);
+    c.save();
+    c.globalAlpha = .4;
+    c.fillStyle = p.check ? p.check : p.ink;
+    starPath(c, W / 2, y + PH / 2 + 8, 120);
+    c.fill();
+    c.restore();
+  }
+  const text = caption.value.trim(), foot = H - 130;
+  const now = new Date(), date = now.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+  c.fillStyle = p.ink;
+  c.textAlign = 'center';
+  c.textBaseline = 'alphabetic';
+  if (text) {
+    let size = 104;
+    do { c.font = `italic 400 ${size}px Fraunces, Georgia, serif`; size -= 4; } while (c.measureText(text).width > PW && size > 40);
+    c.fillText(text, W / 2, foot + 8);
+  }
+  c.font = '400 42px Fraunces, Georgia, serif';
+  const dy = text ? foot + 78 : foot + 14, half = c.measureText(date).width / 2 + 46;
+  c.fillText(date, W / 2, dy);
+  for (const side of [-1, 1]) { starPath(c, W / 2 + side * half, dy - 14, 18); c.fill(); }
+}
+
+function print(i) {
+  const c = newPhoto();
+  c.getContext('2d', { willReadFrequently: true }).drawImage(shots[i], 0, 0);
+  develop(c, FILMS[film]);
+  prints[i] = c;
+}
+
+/* ---------- interface ---------- */
+const say = t => { sayEl.textContent = t; };
+function fail(t) { errEl.textContent = t || ''; errEl.hidden = !t; }
+
+function sync() {
+  const done = full();
+  screenEl.classList.toggle('on', !!stream);
+  screenEl.classList.toggle('shooting', shooting);
+  go.disabled = opening;
+  go.classList.toggle('primary', !done || shooting);
+  go.textContent = opening ? 'Waiting for the camera' : shooting ? 'Stop' : done ? 'Start over'
+    : !stream ? 'Turn on camera' : empties().length === 4 ? 'Take 4 photos' : `Take ${empties().length} more`;
+  flip.hidden = !(stream && cameras > 1) || shooting;
+  pick.disabled = shooting || opening;
+  pips.forEach((p, i) => p.classList.toggle('done', !!shots[i]));
+  retakes.forEach((b, i) => { b.hidden = !shots[i] || shooting || opening; });
+  save.disabled = !done || shooting;
+  share.disabled = save.disabled;
+  hint.textContent = done ? 'Tap any photo on the strip to retake just that one.' : 'Your strip lands here once all four photos are taken.';
+}
+
+function deliver(message) {
+  drawStrip();
+  stripEl.classList.remove('in');
+  say(message);
+  sync();
+  if (full() && matchMedia('(max-width:900px)').matches) $('bTray').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+}
+
+/* ---------- camera ---------- */
+const CAMERA_ERRORS = {
+  NotAllowedError: 'The camera is blocked. Allow it for this site in your browser settings and try again. If this page is showing inside another page, open it in its own tab.',
+  NotFoundError: 'No camera was found. You can still make a strip with "Use saved photos".',
+  NotReadableError: 'Another app is using the camera. Close it, then try again.'
+};
+function closeCamera() {
+  camReq++;
+  opening = false;
+  cancelAnimationFrame(loop);
+  if (stream) stream.getTracks().forEach(t => { t.onended = null; t.stop(); });
+  stream = null;
+  video.srcObject = null;
+}
+async function openCamera() {
+  closeCamera();
+  fail('');
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    fail('This browser can’t open the camera here. You can still make a strip with "Use saved photos".');
+    sync();
+    return false;
+  }
+  const req = camReq;
+  opening = true;
+  say('Say yes when your browser asks to use the camera.');
+  sync();
+  try {
+    const s = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: facing, width: { ideal: 1280 }, height: { ideal: 960 } } });
+    if (req !== camReq) { s.getTracks().forEach(t => t.stop()); return false; }
+    stream = s;
+    s.getVideoTracks()[0].onended = () => { stop(); closeCamera(); fail('The camera was disconnected.'); sync(); };
+    video.srcObject = s;
+    await video.play();
+    if (req !== camReq) return false;
+    opening = false;
+    say('Looking good. Start when everyone’s in frame.');
+    preview();
+    sync();
+    navigator.mediaDevices.enumerateDevices().then(d => { cameras = d.filter(x => x.kind === 'videoinput').length; sync(); }).catch(() => {});
+    return true;
+  } catch (e) {
+    if (req !== camReq) return false;
+    closeCamera();
+    say('The camera is off.');
+    fail(CAMERA_ERRORS[e.name] || 'The camera didn’t start. Try again, or make a strip with "Use saved photos".');
+    sync();
+    return false;
+  }
+}
+function preview() {
+  let last = 0;
+  const tick = t => {
+    if (!stream) return;
+    loop = requestAnimationFrame(tick);
+    if (t - last < 38 || video.readyState < 2 || !video.videoWidth) return;
+    last = t;
+    drawCover(live, video, video.videoWidth, video.videoHeight, facing === 'user');
+    develop(live, FILMS[film]);
+  };
+  loop = requestAnimationFrame(tick);
+}
+
+/* ---------- the shoot ---------- */
+const POSES = ['Smile', 'Now a silly one', 'Look anywhere but here', 'Last one, go wild'];
+const blip = f => { if (window.blip) window.blip(f); };
+
+function stop() {
+  run++;
+  shooting = false;
+  count.textContent = pose.textContent = '';
+  pips.forEach(p => p.classList.remove('now'));
+  if (stripEl.classList.contains('in')) { drawStrip(); stripEl.classList.remove('in'); }
+}
+async function shoot(slots) {
+  if (!stream && !await openCamera()) return;
+  const mine = ++run;
+  shooting = true;
+  fail('');
+  stripEl.classList.add('in');
+  sync();
+  for (const i of slots) {
+    pips.forEach((p, j) => p.classList.toggle('now', j === i));
+    pose.textContent = POSES[i];
+    say(`Photo ${i + 1} of 4. ${POSES[i]}.`);
+    for (let n = 3; n; n--) {
+      count.textContent = n;
+      if (!calm) count.animate([{ transform: 'scale(1.5)', opacity: 0 }, { transform: 'none', opacity: 1, offset: .25 }, { transform: 'scale(.92)', opacity: .85 }], { duration: 950, easing: 'ease-out' });
+      blip(520);
+      await wait(1000);
+      if (mine !== run) return;
+    }
+    count.textContent = pose.textContent = '';
+    const c = newPhoto();
+    drawCover(c, video, video.videoWidth, video.videoHeight, facing === 'user');
+    shots[i] = c;
+    blip(1040);
+    flash.animate([{ opacity: calm ? .35 : 1 }, { opacity: 0 }], { duration: 520, easing: 'ease-out' });
+    await wait(60);
+    if (!shots[i]) return;
+    print(i);
+    if (mine !== run) { drawStrip(); return; }
+    sync();
+    await wait(700);
+    if (mine !== run) return;
+  }
+  shooting = false;
+  pips.forEach(p => p.classList.remove('now'));
+  if (full()) closeCamera();
+  deliver(full() ? 'Your strip is ready.' : 'Got it. Take the rest when you’re ready.');
+}
+
+/* ---------- saved photos ---------- */
+async function addFiles(chosen) {
+  const list = [...chosen].slice(0, 4);
+  if (!list.length) return;
+  const mine = ++run, slots = empties().length ? empties() : [0, 1, 2, 3];
+  fail('');
+  say('Developing your photos.');
+  let bad = 0, used = 0;
+  for (const file of list) {
+    if (used >= slots.length) break;
+    const url = URL.createObjectURL(file), img = new Image();
+    try {
+      img.src = url;
+      await img.decode();
+      if (mine !== run) return;
+      const c = newPhoto();
+      drawCover(c, img, img.naturalWidth, img.naturalHeight, false, .35);
+      shots[slots[used]] = c;
+      print(slots[used++]);
+    } catch { bad++; }
+    finally { URL.revokeObjectURL(url); }
+  }
+  if (mine !== run) return;
+  if (bad) fail(`${bad === 1 ? 'One photo' : bad + ' photos'} couldn’t be opened. Try a JPG or PNG.`);
+  if (full()) closeCamera();
+  const left = empties().length;
+  if (used) deliver(left ? `Add ${left} more to finish the strip.` : 'Your strip is ready.');
+  else { say(left ? `Add ${left} more to finish the strip.` : 'Your strip is ready.'); sync(); }
+}
+
+/* ---------- saving ---------- */
+const fileName = () => {
+  const d = new Date(), two = n => String(n).padStart(2, '0');
+  return `class-of-2027-strip-${d.getFullYear()}${two(d.getMonth() + 1)}${two(d.getDate())}-${two(d.getHours())}${two(d.getMinutes())}.jpg`;
+};
+const toBlob = () => new Promise((ok, no) => stripCv.toBlob(b => b ? ok(b) : no(new Error('empty')), 'image/jpeg', .94));
+async function download() {
+  try {
+    const url = URL.createObjectURL(await toBlob()), a = document.createElement('a');
+    a.href = url;
+    a.download = fileName();
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+    say('Strip downloaded.');
+  } catch { fail('The strip couldn’t be saved. Try the download again.'); }
+}
+try {
+  const test = new File([''], 'a.jpg', { type: 'image/jpeg' });
+  share.hidden = !(navigator.canShare && navigator.canShare({ files: [test] }));
+} catch { /* no file sharing in this browser: the button stays hidden */ }
+
+/* ---------- wiring ---------- */
+go.onclick = () => {
+  if (shooting) { stop(); if (full()) closeCamera(); say(full() ? 'Stopped. Your strip is ready.' : 'Stopped. Start again whenever you like.'); sync(); }
+  else if (full()) {
+    shots.fill(null); prints.fill(null);
+    drawStrip();
+    openCamera();
+  }
+  else if (!stream) openCamera();
+  else shoot(empties());
+};
+flip.onclick = () => { facing = facing === 'user' ? 'environment' : 'user'; openCamera(); };
+pick.onclick = () => files.click();
+files.onchange = () => { addFiles(files.files).finally(() => { files.value = ''; }); };
+retakes.forEach((b, i) => { b.onclick = () => { screenEl.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' }); go.focus({ preventScroll: true }); shoot([i]); }; });
+save.onclick = download;
+share.onclick = async () => {
+  try { await navigator.share({ files: [new File([await toBlob()], fileName(), { type: 'image/jpeg' })] }); }
+  catch (e) { if (e.name !== 'AbortError') download(); }
+};
+caption.oninput = drawStrip;
+
+function picks(host, name, options, current, onPick) {
+  host.innerHTML = Object.entries(options).map(([k, o]) =>
+    `<label class="pick"><input type="radio" name="${name}" value="${k}"${k === current ? ' checked' : ''}><i class="${name}-${k}"></i>${o.label}</label>`).join('');
+  host.onchange = e => onPick(e.target.value);
+}
+picks($('bFilms'), 'film', FILMS, film, v => {
+  film = v;
+  shots.forEach((s, i) => { if (s) print(i); });
+  drawStrip();
+});
+picks($('bPapers'), 'paper', PAPERS, paper, v => { paper = v; drawStrip(); });
+
+/* Turn the camera off when someone leaves the booth or switches tabs. */
+function leave() {
+  if (!stream && !opening && !shooting) return;
+  stop();
+  closeCamera();
+  say(full() ? 'Your strip is ready.' : 'The camera is off.');
+  sync();
+}
+document.addEventListener('viewchange', e => { if (e.detail !== 'photobooth') leave(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden && !opening) leave(); });
+
+drawStrip();
+sync();
+if (document.fonts && document.fonts.load) {
+  Promise.all([document.fonts.load('italic 400 104px Fraunces'), document.fonts.load('400 42px Fraunces')]).then(drawStrip, () => {});
+}
+})();
+
+</script>
+</body>
+</html>
